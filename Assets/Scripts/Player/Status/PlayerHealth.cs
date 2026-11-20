@@ -4,14 +4,16 @@ using UnityEngine.AI;
 public sealed class PlayerHealth : MonoBehaviour, IPlayerDamageReceiver
 {
     private PlayerController player;
+    private PlayerStatusModule status;
     private float currentHealth;
     //外部から読み取る用プロパティ
     public float CurrentHealth => currentHealth;
-    public float MaxHealth => player.Stats.MaxHealth;
+    public float MaxHealth => status.Stats.MaxHealth;
     public bool IsDead => currentHealth <= 0f;
 
-    private void Awake()
+    public void Initialze(PlayerStatusModule statusModule)
     {
+        status = statusModule;
         player = GetComponent<PlayerController>();
         currentHealth = MaxHealth;
     }
