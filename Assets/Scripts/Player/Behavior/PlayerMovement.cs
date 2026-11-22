@@ -13,6 +13,7 @@ public sealed class PlayerMovement : MonoBehaviour
     private PlayerStatusModule status;
 
     private Vector2 moveInput;
+    public Vector3 MoveDir => ToCameraRelative(moveInput);
     private float verticalVelocity;
     private bool movementEnabled = true;
 
@@ -29,8 +30,8 @@ public sealed class PlayerMovement : MonoBehaviour
             return;
         }
 
-        Vector3 worldDir = ToCameraRelative(moveInput);
-        //本実装時はステータスから取ってくる
+        Vector3 worldDir = MoveDir;
+        //本実装時は動的ステータスから取ってくる
         float moveSpeed = status.Stats.MoveSpeed;
 
         //重力を与える
@@ -57,8 +58,9 @@ public sealed class PlayerMovement : MonoBehaviour
             transform.forward = worldDir;
         }
     }
+
      //入力された情報を移動用に変換。NormalStateの入口
-        public void SetMoveInput(Vector2 input)
+    public void SetMoveInput(Vector2 input)
     {
         moveInput = Vector2.ClampMagnitude(input, 1f);   
     }
@@ -89,12 +91,22 @@ public sealed class PlayerMovement : MonoBehaviour
     }
 
     public void SetEnabled(bool enabled)
-{
-    movementEnabled = enabled;
-
-    if (!enabled)
     {
-        Stop();
+        movementEnabled = enabled;
+
+        if (!enabled)
+        {
+            Stop();
+        }
     }
-}
+
+    public void Move (Vector3 force)
+    {
+        if(status.Health.IsDead)
+        {
+            return;
+        }
+
+        characterController.Move(force);
+    }
 }

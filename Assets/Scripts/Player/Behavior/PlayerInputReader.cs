@@ -9,9 +9,9 @@ public class PlayerInputReader : MonoBehaviour
     public bool InputEnabled { get; private set;} = true;
 
     public bool attackPressed { get; private set;} = false;
-    public bool doggePressed { get; private set;} = false;
+    public bool dodgePressed { get; private set;} = false;
     //ダッシュ派生用長押し判定
-    public bool doggeHeld {get; private set;} = false;
+    public bool dodgeHeld {get; private set;} = false;
     public bool parryPressed { get; private set;} = false;
 
     public void OnMove(InputAction.CallbackContext context)
@@ -44,6 +44,39 @@ public class PlayerInputReader : MonoBehaviour
         return value;
     }
 
+    public void OnDodge(InputAction.CallbackContext context)
+    {
+        if(!InputEnabled)
+        {
+           dodgeHeld = false;
+           return; 
+        }
+        
+        //Input.GetKeydown
+        if(context.performed)
+        {
+            dodgePressed = true;
+            dodgeHeld = true;
+
+            Debug.Log("回避入力を受理");
+        }
+
+        //Input.GetKeyUp
+        if(context.canceled)
+        {
+            dodgeHeld = false;
+        }
+    }
+
+    public bool ConsumeDodgePressed()
+    {
+        //イベントが呼ばれたら入力判定を消す
+        bool value = dodgePressed;
+        dodgePressed = false;
+
+        return value;
+    }
+
     //プレイヤー操作は無効にするが入力を受け付ける場合はあるため自前で無効にする方法を持たせる
     public void SetInputEnabled(bool enabled)
     {
@@ -58,6 +91,8 @@ public class PlayerInputReader : MonoBehaviour
         //入力を全てなかったことにする
         MoveInput = Vector2.zero;
         attackPressed = false;
+        dodgePressed = false;
+        dodgeHeld = false;
     }
 
 }

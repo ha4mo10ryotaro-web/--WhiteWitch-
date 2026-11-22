@@ -16,14 +16,19 @@ private readonly IPlayerDodgeContext context;
 
     public override void Enter()
     {
-        
+        context.Dodge.BeginDodge();
     }
-
 
     public override void Update()
     {
-        
+        context.Dodge.UpdateDodge(Time.deltaTime);
+
+            if(!context.Dodge.IsDodging)
+            {
+                StateMachine.SwitchState<PlayerNormalState>();
+            }
     }
+
     public override void FixedUpdate()
     {
         
@@ -31,6 +36,6 @@ private readonly IPlayerDodgeContext context;
 
     public override void Exit()
     {
-        
+        //context.Dodge.EndDodge();
     }
 }
