@@ -1,10 +1,9 @@
 using UnityEngine;
-using UnityEngine.AI;
 
-public sealed class PlayerHealth : MonoBehaviour, IPlayerDamageReceiver
+public sealed class PlayerHealth : MonoBehaviour
 {
-    private PlayerController player;
     private PlayerStatusModule status;
+    private PlayerController player;
     private float currentHealth;
     //外部から読み取る用プロパティ
     public float CurrentHealth => currentHealth;
@@ -18,7 +17,7 @@ public sealed class PlayerHealth : MonoBehaviour, IPlayerDamageReceiver
         currentHealth = MaxHealth;
     }
 
-    public void ReceiveHit(PlayerHitData hitdata)
+    public void TakeDamage(float Damage)
     {
         if(IsDead)
         {
@@ -26,18 +25,18 @@ public sealed class PlayerHealth : MonoBehaviour, IPlayerDamageReceiver
         }
 
         currentHealth = Mathf.Max(
-            currentHealth - hitdata.Damage,
+            currentHealth - Damage,
             0f
         );
 
         Debug.Log(
-            $"Player被弾！ {hitdata.Damage}ダメージ / " +
+            $"Player被弾！ {Damage}ダメージ / " +
             $"HP {currentHealth}/{MaxHealth}");
 
         if(IsDead)
         {
             Debug.Log("Player HPが0になりました");
-            //ゲームオーバー判定、ステータスがdeadに？
+            player.RequestDeath();
         }
     }
 

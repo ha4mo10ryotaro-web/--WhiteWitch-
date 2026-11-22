@@ -4,6 +4,7 @@ using UnityEngine;
 public class EnemyDynamicStats : MonoBehaviour
 {
     private EnemyStatusModule status;
+    private EnemyReactionModule reaction;
     private bool isInitialized = false;
 
     public float BaseDefence => status.Stats.Defence;
@@ -12,7 +13,9 @@ public class EnemyDynamicStats : MonoBehaviour
 
     public float BaseImpactResistance => status.Stats.ImpactResistance;
     public float CurrentImpactResistance {get; private set;}
+    //動的な耐衝撃値ステータス補正の倍率を保持する
     private float impactResistanceMultiplier;
+    private float impactResistanceAdditive;
     
     public float BaseMoveSpeed => status.Stats.MoveSpeed;
     public float CurrentMoveSpeed {get; private set;}
@@ -52,6 +55,7 @@ public class EnemyDynamicStats : MonoBehaviour
 
         CurrentImpactResistance = status.Stats.ImpactResistance;
         impactResistanceMultiplier = 0f;
+        impactResistanceAdditive = 0f;
 
         CurrentMoveSpeed = status.Stats.MoveSpeed;
         moveSpeedMultiplier = 0f;
@@ -62,14 +66,18 @@ public class EnemyDynamicStats : MonoBehaviour
     {
         defenceMultiplier += multiplierValue;
         CurrentDefence = Mathf.Max(0f,
-             (CurrentDefence + addValue) * (1f + defenceMultiplier));
+             (BaseDefence + addValue) * (1f + defenceMultiplier));
         
     }
 
-    public void AddImpactResistance(float addValue = 0f, float multiplierValue = 0f)
+    public void ChangeImpactResistance(float addValue = 0f, float multiplierValue = 0f)
     {
+        impactResistanceMultiplier += multiplierValue;
+        impactResistanceAdditive += addValue;
+
         CurrentImpactResistance = Mathf.Max(0f, 
-            (CurrentDefence + addValue) * (1f + multiplierValue));
+            (BaseImpactResistance + impactResistanceAdditive) 
+                            * (1f + impactResistanceMultiplier));
         
     }
 
@@ -77,7 +85,9 @@ public class EnemyDynamicStats : MonoBehaviour
     {
         moveSpeedMultiplier += multiplierValue;
         CurrentMoveSpeed = Mathf.Max(0f, 
-            (CurrentMoveSpeed + addValue) * (1f + multiplierValue));
+            (BaseMoveSpeed + addValue) * (1f + multiplierValue));
         
     }
+
+
 }

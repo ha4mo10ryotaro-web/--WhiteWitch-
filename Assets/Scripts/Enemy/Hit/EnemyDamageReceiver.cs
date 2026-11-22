@@ -46,15 +46,22 @@ public sealed class EnemyDamageReceiver :
 
         if (result.ShouldStagger)
         {
-            reaction.RequestStagger(
+            reaction.Stagger.RequestStagger(
                 result.StaggerDuration);
         }
 
         if (result.ShouldKnockback)
         {
-            reaction.RequestKnockback(
+            //怯む時は怯み時間をノックバック時間の上限にする
+            float knockbackDurationLimit =
+                result.ShouldStagger ?
+                result.StaggerDuration :
+                0f;
+
+            reaction.Knockback.RequestKnockback(
                 result.KnockbackDirection,
-                result.Knockback);
+                result.Knockback,
+                knockbackDurationLimit);
         }
     }
 }

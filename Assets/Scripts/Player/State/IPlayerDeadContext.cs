@@ -6,4 +6,5 @@ public interface IPlayerDeadContext
     PlayerInputReader Input { get; }
     PlayerMovement Movement { get; }
     PlayerCombat Combat { get; }
+    PlayerReactionModule Reaction { get; }
 }

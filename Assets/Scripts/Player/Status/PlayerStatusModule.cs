@@ -1,5 +1,5 @@
 using UnityEngine;
-[RequireComponent(typeof(PlayerStatsData))]
+
 [RequireComponent(typeof(PlayerDynamicStats))]
 [RequireComponent(typeof(PlayerHealth))]
 [DisallowMultipleComponent]

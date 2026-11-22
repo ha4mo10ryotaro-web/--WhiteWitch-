@@ -13,13 +13,14 @@ public sealed class PlayerController :
     IPlayerStaggerContext,
     IPlayerDeadContext
 {
-    [field: SerializeField] 
-    public PlayerStatsData Stats { get; private set; }
 
     public PlayerStateMachine StateMachine { get; private set; }
     public PlayerInputReader Input { get; private set; }
     public PlayerMovement Movement {get; private set;}
     public PlayerCombat Combat { get; private set; }
+    public PlayerStatusModule Status { get; private set; }
+    public PlayerReactionModule Reaction {get; private set;}
+
 
 
     private void Awake()
@@ -28,6 +29,8 @@ public sealed class PlayerController :
         Input = GetComponent<PlayerInputReader>();
         Movement = GetComponent<PlayerMovement>();
         Combat = GetComponent<PlayerCombat>();
+        Status= GetComponent<PlayerStatusModule>();
+        Reaction = GetComponent<PlayerReactionModule>();
 
         StateMachine.Initialize(this);
     }
@@ -35,19 +38,6 @@ public sealed class PlayerController :
     private void Start()
     {
         StateMachine.StartStateMachine<PlayerNormalState>();
-    }
-
-    //いつでも割り込める、duration秒の怯みを実行。
-    public void RequestStagger(float duration)
-    {
-        //死亡➡怯み➡通常にさせない。死んだら死。
-        if (StateMachine.IsInState<PlayerDeadState>())
-        {
-            return;
-        }
-        StateMachine.GetState<PlayerStaggerState>()
-        .SetDuration(duration);
-        StateMachine.SwitchState<PlayerStaggerState>();
     }
 
     public void RequestDeath()

@@ -15,6 +15,10 @@ public class EnemyStatsData : ScriptableObject
     [Header("耐性")]
     [Tooltip("耐衝撃値。攻撃の衝撃値より小さいほど怯みやすい。")]
     [SerializeField, Min(0.01f)] private float impactResistance = 30f;
+    [Tooltip("怯みハメ防止。一度怯んだ後の耐衝撃値にかかるプラスの倍率")]
+    [SerializeField, Min(1f)] private float postImpactResistanceMultiplier = 2f;
+    [Tooltip("怯み終了後にPostImpactResistanceMultiplierが残る時間")]
+    [SerializeField, Min(0.01f)] private float postStaggerProtectionDuration = 0.5f;
     [SerializeField, Min(0.01f)] private float staggerDuration = 0.6f;
 
     [Header("徘徊")]
@@ -43,6 +47,9 @@ public class EnemyStatsData : ScriptableObject
     public float Weight => weight;
 
     public float ImpactResistance => impactResistance;
+    public float PostImpactResistanceMultiplier => postImpactResistanceMultiplier;
+    public float PostStaggerProtectionDuration => postStaggerProtectionDuration;
+
     public float StaggerDuration => staggerDuration;
 
 

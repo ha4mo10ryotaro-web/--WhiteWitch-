@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PlayerDefaultAttack
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttackDefinition
   baseDamage: 10
-  baseImpact: 15
+  baseImpact: 0.1
   baseKnockback: 5
   inkCost: 5
   colorAccumulation: 10

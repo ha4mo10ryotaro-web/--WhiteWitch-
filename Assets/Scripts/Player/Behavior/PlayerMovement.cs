@@ -10,7 +10,7 @@ public sealed class PlayerMovement : MonoBehaviour
     private float gravity = 20f;
 
     private CharacterController characterController;
-    private PlayerController player;
+    private PlayerStatusModule status;
 
     private Vector2 moveInput;
     private float verticalVelocity;
@@ -19,7 +19,7 @@ public sealed class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         characterController = GetComponent<CharacterController>();
-        player = GetComponent<PlayerController>();
+        status = GetComponent<PlayerStatusModule>();
     }
 
     private void Update()
@@ -31,7 +31,7 @@ public sealed class PlayerMovement : MonoBehaviour
 
         Vector3 worldDir = ToCameraRelative(moveInput);
         //本実装時はステータスから取ってくる
-        float moveSpeed = player.Stats.MoveSpeed;
+        float moveSpeed = status.Stats.MoveSpeed;
 
         //重力を与える
         if(characterController.isGrounded && verticalVelocity < 0f)

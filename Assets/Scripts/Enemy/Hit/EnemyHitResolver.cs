@@ -152,12 +152,6 @@ public sealed class EnemyHitResolver : MonoBehaviour
 
     private float ResolveKnockback (float knockback, StaggerResult staggerResult, EnemyCounterModifierData modifier)
     {
-        if (staggerResult == StaggerResult.None ||
-        staggerResult == StaggerResult.Failed)
-        {
-            return 0f;
-        }
-
         float Weight = Mathf.Max(0.01f, status.Stats.Weight);
         float appliedknockback =
             knockback / Weight * modifier.KnockbackMultiplier;

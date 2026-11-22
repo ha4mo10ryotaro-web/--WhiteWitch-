@@ -33,38 +33,4 @@ public sealed class EnemyReactionModule : MonoBehaviour
         stateMachine = GetComponent<EnemyStateMachine>();
     }
 
-
-    public void RequestStagger(float duration)
-    {
-        if (status.Health.IsDead)
-        {
-            return;
-        }
-
-        behavior.Movement.Stop();
-        behavior.Combat.CancelAttack();
-
-        if (stateMachine.CurrentStateType == typeof(EnemyAttackState))
-        {
-            stateMachine.SwitchState<EnemyChaseState>();
-        }
-
-        Stagger.BeginStagger(duration);
-    }
-
-    public void RequestKnockback(
-        Vector3 direction,
-        float distance)
-    {
-        if (status.Health.IsDead)
-        {
-            return;
-        }
-
-        behavior.Movement.Stop();
-
-        Knockback.BeginKnockback(
-            direction,
-            distance);
-    }
 }
