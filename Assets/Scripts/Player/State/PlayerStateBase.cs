@@ -1,6 +1,8 @@
 //インターフェース側で4つの処理の実装を継承した全クラスに強制させる
 public interface IPlayerState
 {
+    bool CanDodge();
+
     //ステータス変移時の処理
     void Enter();
     //ステータス間の処理
@@ -22,6 +24,13 @@ public abstract class PlayerStateBase : IPlayerState
     {
         StateMachine = stateMachine;
     }
+
+    //回避の割り込み入力を受け付けるか？
+    public virtual bool CanDodge()
+    {
+        return false;
+    }
+
 
     //IPlayerState（インターフェース）の実装
     //abstract……処理の中身は継承した子オブジェクトに任せる

@@ -10,6 +10,12 @@ public class PlayerNormalState : PlayerStateBase
     {
         this.context = context;
     }
+    
+    //NormalState時は無条件で回避可能
+    public override bool CanDodge()
+    {
+        return true;
+    }
 
     public override void Enter()
     {

@@ -47,4 +47,17 @@ public sealed class PlayerController :
     {
         StateMachine.SwitchState<PlayerDeadState>();
     }
+
+    //回避要求
+    public void RequestDodge()
+    {
+        Debug.Log("回避リクエスト受理");
+        if(!StateMachine.CanDodge)
+        {
+            return;
+        }
+        
+
+        StateMachine.SwitchState<PlayerDodgeState>();
+    }
 }

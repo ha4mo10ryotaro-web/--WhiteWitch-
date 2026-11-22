@@ -16,6 +16,7 @@ private readonly IPlayerDodgeContext context;
 
     public override void Enter()
     {
+        Debug.Log("Player:回避状態に入りました");
         context.Dodge.BeginDodge();
     }
 

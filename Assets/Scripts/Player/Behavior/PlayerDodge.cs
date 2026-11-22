@@ -5,6 +5,7 @@ public class PlayerDodge : MonoBehaviour
 {
     private PlayerMovement movement;
     private PlayerInputReader inputReader;
+    private PlayerController player;
 
     [Header("回避設定")]
     [SerializeField, Min(0f)] private float dodgeDistance = 3.0f;
@@ -30,6 +31,16 @@ public class PlayerDodge : MonoBehaviour
     {
         movement = GetComponent<PlayerMovement>();
         inputReader = GetComponent<PlayerInputReader>();
+        player = GetComponent<PlayerController>();
+    }
+
+    private void Update()
+    {
+        //inputReaderの回避入力を監視
+        if(inputReader.ConsumeDodgePressed())
+        {
+            player.RequestDodge();
+        }
     }
 
     public void BeginDodge()
@@ -44,9 +55,10 @@ public class PlayerDodge : MonoBehaviour
             direction.y = 0f;
             direction.Normalize();
         }
-        else
   
-        dodgeDirection = direction.normalized;
+        dodgeDirection = direction;
+
+        Debug.Log($"回避方向:{dodgeDirection}");
 
         elapsedTime = 0f;
         latestDistance = 0f;

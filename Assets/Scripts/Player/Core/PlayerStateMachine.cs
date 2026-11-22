@@ -135,4 +135,8 @@ public class PlayerStateMachine : MonoBehaviour
     //今のステータスがStateと同一か？
     public bool IsInState<State>() where State : IPlayerState
         => currentState is State;
+
+    //回避可能か現在ステートに問い合わせる
+    public bool CanDodge => 
+        currentState?.CanDodge() ?? false;
 }
