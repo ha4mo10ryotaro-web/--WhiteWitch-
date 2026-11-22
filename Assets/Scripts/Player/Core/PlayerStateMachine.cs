@@ -42,6 +42,10 @@ public class PlayerStateMachine : MonoBehaviour
             new PlayerAttackState(this,player));
 
         states.Add(
+            typeof(PlayerDodgeState),
+            new PlayerDodgeState(this,player));
+
+        states.Add(
             typeof(PlayerStaggerState),
             new PlayerStaggerState(this,player));
 

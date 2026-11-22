@@ -10,6 +10,8 @@ public class PlayerInputReader : MonoBehaviour
 
     public bool attackPressed { get; private set;} = false;
     public bool doggePressed { get; private set;} = false;
+    //ダッシュ派生用長押し判定
+    public bool doggeHeld {get; private set;} = false;
     public bool parryPressed { get; private set;} = false;
 
     public void OnMove(InputAction.CallbackContext context)

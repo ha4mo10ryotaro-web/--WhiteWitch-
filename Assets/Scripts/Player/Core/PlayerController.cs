@@ -10,6 +10,7 @@ public sealed class PlayerController :
     MonoBehaviour,
     IPlayerNormalContext,
     IPlayerAttackContext,
+    IPlayerDodgeContext,
     IPlayerStaggerContext,
     IPlayerDeadContext
 {
@@ -17,6 +18,7 @@ public sealed class PlayerController :
     public PlayerStateMachine StateMachine { get; private set; }
     public PlayerInputReader Input { get; private set; }
     public PlayerMovement Movement {get; private set;}
+    public PlayerDodge Dodge {get; private set;}
     public PlayerCombat Combat { get; private set; }
     public PlayerStatusModule Status { get; private set; }
     public PlayerReactionModule Reaction {get; private set;}
@@ -28,6 +30,7 @@ public sealed class PlayerController :
         StateMachine = GetComponent<PlayerStateMachine>();
         Input = GetComponent<PlayerInputReader>();
         Movement = GetComponent<PlayerMovement>();
+        Dodge = GetComponent<PlayerDodge>();
         Combat = GetComponent<PlayerCombat>();
         Status= GetComponent<PlayerStatusModule>();
         Reaction = GetComponent<PlayerReactionModule>();
