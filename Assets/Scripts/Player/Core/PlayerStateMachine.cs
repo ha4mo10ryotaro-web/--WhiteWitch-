@@ -139,4 +139,7 @@ public class PlayerStateMachine : MonoBehaviour
     //回避可能か現在ステートに問い合わせる
     public bool CanDodge => 
         currentState?.CanDodge() ?? false;
+
+    public bool IsInvincible =>
+        currentState?.IsInvincible() ?? false;
 }

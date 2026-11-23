@@ -7,6 +7,7 @@ public sealed class PlayerDamageReceiver :
     private PlayerStatusModule status;
     private PlayerHitResolver hitResolver;
     private PlayerReactionModule reaction;
+    private PlayerController controller;
 
     private void Awake()
     {
@@ -18,6 +19,9 @@ public sealed class PlayerDamageReceiver :
 
         reaction =
             GetComponent<PlayerReactionModule>();
+
+        controller = 
+            GetComponent<PlayerController>();
     }
 
     public void ReceiveHit(
@@ -28,7 +32,15 @@ public sealed class PlayerDamageReceiver :
             return;
         }
 
-        //無敵やパリィ成立判定
+        //無敵状態問い合わせ
+        if(controller.DisablesHit)
+        {
+            //無敵時のエフェクトなど
+            return;
+        }
+
+        //パリィ成立判定
+
 
         PlayerHitResult result =
             hitResolver.Resolve(hitData);

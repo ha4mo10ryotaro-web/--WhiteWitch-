@@ -1,8 +1,10 @@
 //インターフェース側で4つの処理の実装を継承した全クラスに強制させる
+using Unity.VisualScripting;
+
 public interface IPlayerState
 {
     bool CanDodge();
-
+    bool IsInvinsible();
     //ステータス変移時の処理
     void Enter();
     //ステータス間の処理
@@ -31,6 +33,11 @@ public abstract class PlayerStateBase : IPlayerState
         return false;
     }
 
+    //ステートや状態依存の無敵状態を管理させる
+    public virtual bool IsInvinsible()
+    {
+        return false;
+    }
 
     //IPlayerState（インターフェース）の実装
     //abstract……処理の中身は継承した子オブジェクトに任せる

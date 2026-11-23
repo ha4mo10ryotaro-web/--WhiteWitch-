@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 807b2b4253949f543a7502fc7e8062cb, type: 3}
   m_Name: TestAttack
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttackDefinition
+  damage: 10
+  impact: 11.09
+  knockback: 6.74
+  corruption: 1
   startupTime: 0.8
   activeTime: 0.3
   recoveryTime: 1
-  damage: 10
-  impact: 10
-  knockback: 1
