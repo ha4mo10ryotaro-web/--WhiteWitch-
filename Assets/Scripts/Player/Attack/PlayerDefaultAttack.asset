@@ -20,5 +20,5 @@ MonoBehaviour:
   resolutionGain: 10
   forwardMovement: 1
   startupTime: 0.1
-  activeTime: 0.5
+  activeTime: 1.01
   recoveryTime: 0.3

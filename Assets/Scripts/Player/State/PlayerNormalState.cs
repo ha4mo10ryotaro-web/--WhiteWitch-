@@ -11,7 +11,7 @@ public class PlayerNormalState : PlayerStateBase
         this.context = context;
     }
 
-    //NormalState時は無条件で回避可能
+    //回避状態に遷移可能かどうか聞く
     public override bool CanDodge()
     {
         return context.Dodge.CanStartDodge;

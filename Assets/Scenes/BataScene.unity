@@ -1776,7 +1776,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  baseMaxDodgeCount: 2
+  baseMaxDodgeCount: 4
   dodgeChainAccept: 0.5
   dodgeCooldown: 0.75
 --- !u!1 &1917222370

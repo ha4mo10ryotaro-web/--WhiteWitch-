@@ -7,6 +7,8 @@ public interface IPlayerState
     bool CanDodge();
     //ダメージを受けない状態かどうか
     bool IsInvincible();
+    //スーパーアーマー状態かどうか
+    bool HasSupreArmor();
     //あなたが攻撃を無効化しましたよ
     void OnHitDisabled(PlayerHitData hitData);
     //ステータス変移時の処理
@@ -39,6 +41,11 @@ public abstract class PlayerStateBase : IPlayerState
 
     //ステートや状態依存の無敵状態を管理させる
     public virtual bool IsInvincible()
+    {
+        return false;
+    }
+
+    public virtual bool HasSupreArmor()
     {
         return false;
     }

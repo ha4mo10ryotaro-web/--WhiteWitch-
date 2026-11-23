@@ -9,13 +9,16 @@ public sealed class PlayerHitResolver :
     private float heavyStaggerBorderline = 1.5f;
     [SerializeField]
     private float heavyStaggerMultiplier = 1.2f;
-    private PlayerCombat combat;
 
+    private PlayerController player;
+    private PlayerCombat combat;
     private PlayerStatusModule status;
     private PlayerStateMachine stateMachine;
 
     private void Awake()
     {
+        player = GetComponent<PlayerController>();
+        
         combat = GetComponent<PlayerCombat>();
 
         status = GetComponent<PlayerStatusModule>();
@@ -94,7 +97,11 @@ public sealed class PlayerHitResolver :
     //怯み判定。攻撃側の衝撃値とこちら側の衝撃値にお互いに補正を掛けた後に判定を行う
     private StaggerResult ResolveStagger(float incomingImpact, PlayerCounterModifierData counterModifier)
     {
-        //今後はスーパーアーマー判定を入れる
+        //スーパーアーマー状態なら怯まない
+        if(player.HasSuperArmor)
+        {
+            return StaggerResult.Failed;
+        }
 
         float effectiveImpact =
             incomingImpact * counterModifier.ImpactMultiplier;
@@ -149,6 +156,12 @@ public sealed class PlayerHitResolver :
 
     private float ResolveKnockback (float knockback, StaggerResult staggerResult, PlayerCounterModifierData modifier)
     {
+        //スーパーアーマー状態ならノックバックしない
+        if(player.HasSuperArmor)
+        {
+            return 0f;
+        }
+
         float Weight = Mathf.Max(0.01f, status.Stats.Weight);
         float appliedknockback =
             knockback / Weight * modifier.KnockbackMultiplier;

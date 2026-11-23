@@ -46,6 +46,10 @@ public class PlayerStateMachine : MonoBehaviour
             new PlayerDodgeState(this,player));
 
         states.Add(
+            typeof(PlayerDashState),
+            new PlayerDashState(this,player));
+            
+        states.Add(
             typeof(PlayerStaggerState),
             new PlayerStaggerState(this,player));
 
@@ -152,4 +156,7 @@ public class PlayerStateMachine : MonoBehaviour
         checkState.OnHitDisabled(hitData);
         return true;
     }
+
+    public bool HasSuperArmor =>
+        currentState?.HasSupreArmor() ?? false;
 }

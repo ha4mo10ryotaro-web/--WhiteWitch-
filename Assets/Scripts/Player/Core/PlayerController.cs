@@ -11,6 +11,7 @@ public sealed class PlayerController :
     IPlayerNormalContext,
     IPlayerAttackContext,
     IPlayerDodgeContext,
+    IPlayerDashContext,
     IPlayerStaggerContext,
     IPlayerDeadContext
 {
@@ -76,4 +77,6 @@ public sealed class PlayerController :
     {
         return StateMachine.DisableHit(hitData);
     }
+
+    public bool HasSuperArmor => StateMachine.HasSuperArmor;
 }

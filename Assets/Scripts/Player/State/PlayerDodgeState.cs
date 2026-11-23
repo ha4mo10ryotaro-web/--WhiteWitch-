@@ -43,19 +43,33 @@ private readonly IPlayerDodgeContext context;
     {
         context.Dodge.UpdateDodge(Time.deltaTime);
 
-            if(!context.Dodge.IsDodging)
-            {
-                StateMachine.SwitchState<PlayerNormalState>();
-            }
+        //回避移動終了時に長押し条件が生きていたらダッシュに派生
+        if(context.Dodge.CurrentPhase == DodgePhase.Recovery
+            && context.Dodge.CanTransitionToDash)
+        {
+            TransitionToDash();
+        }
+
+
+        if(!context.Dodge.IsDodging)
+        {
+            StateMachine.SwitchState<PlayerNormalState>();
+        }
     }
 
     public override void FixedUpdate()
-    {
-        
+    {   
     }
 
     public override void Exit()
     {
-        //context.Dodge.EndDodge();
+    }
+
+    public void TransitionToDash()
+    {
+        //連続回避受付時間を強制終了
+        context.Dodge.CancelChain();
+
+        StateMachine.SwitchState<PlayerDashState>();
     }
 }

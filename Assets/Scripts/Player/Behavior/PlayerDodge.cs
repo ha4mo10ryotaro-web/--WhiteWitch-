@@ -1,5 +1,15 @@
 using UnityEngine;
 
+//回避フェーズの種類を公開
+public enum DodgePhase
+{
+    None,
+    Moving,
+    Recovery,
+    Cooldown
+}
+
+
 public class PlayerDodge : MonoBehaviour
 {
     private PlayerMovement movement;
@@ -38,13 +48,6 @@ public class PlayerDodge : MonoBehaviour
     //ダッシュ状態へ遷移可能か
     public bool CanTransitionToDash => canTransitionToDash;
 
-    public enum DodgePhase
-    {
-        None,
-        Moving,
-        Recovery,
-        Cooldown
-    }
     public DodgePhase CurrentPhase {get; private set;}
     public bool IsMoving =>
         CurrentPhase == DodgePhase.Moving;
@@ -110,11 +113,41 @@ public class PlayerDodge : MonoBehaviour
         }
     }
 
+    //連続回避受付を強制終了する。特定ステートへの変移など。
+    public void CancelChain()
+    {
+        //リセット済みなら何もしない
+        if(currentDodgeCount <= 0
+            && chainAcceptTimer <= 0f
+            && CurrentPhase == DodgePhase.None)
+        {
+            return;
+        }
+
+        //受付時間終了
+        chainAcceptTimer = 0f;
+
+        //ダッシュ移行権も吐き
+        canTransitionToDash = false;
+
+        //Movement進行状況もリセット
+        elapsedTime = 0f;
+        latestDistance = 0f;
+
+        //回避カウントは残す
+        BeginCooldown();
+
+        Debug.Log($"連続回避受付強制終了:Count={currentDodgeCount} / {MaxDodgeCount}");
+
+    }
+
+
     private void BeginCooldown()
     {
         cooldownTimer = dodgeCooldown;
         CurrentPhase = DodgePhase.Cooldown;
 
+        chainAcceptTimer = 0f;
         canTransitionToDash = false;
     }
 
