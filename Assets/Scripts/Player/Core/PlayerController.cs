@@ -61,5 +61,5 @@ public sealed class PlayerController :
         StateMachine.SwitchState<PlayerDodgeState>();
     }
 
-    public bool DisablesHit => StateMachine.IsInvinsible;
+    public bool DisablesHit => StateMachine.IsInvincible;
 }

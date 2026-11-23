@@ -4,7 +4,7 @@ using Unity.VisualScripting;
 public interface IPlayerState
 {
     bool CanDodge();
-    bool IsInvinsible();
+    bool IsInvincible();
     //ステータス変移時の処理
     void Enter();
     //ステータス間の処理
@@ -34,7 +34,7 @@ public abstract class PlayerStateBase : IPlayerState
     }
 
     //ステートや状態依存の無敵状態を管理させる
-    public virtual bool IsInvinsible()
+    public virtual bool IsInvincible()
     {
         return false;
     }
