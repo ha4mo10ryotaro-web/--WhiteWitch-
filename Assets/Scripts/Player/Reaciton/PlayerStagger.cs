@@ -19,7 +19,6 @@ public class PlayerStagger : MonoBehaviour
 
 	
 	private PlayerStatusModule status;
-	private PlayerCombat combat;
 	private PlayerMovement movement;
 	private PlayerStateMachine stateMachine;
 
@@ -29,7 +28,6 @@ public class PlayerStagger : MonoBehaviour
 
 		status = GetComponent<PlayerStatusModule>();
         movement = GetComponent<PlayerMovement>();
-        combat = GetComponent<PlayerCombat>();
         stateMachine = GetComponent<PlayerStateMachine>();
 
 		IsStaggered = false;
@@ -61,7 +59,6 @@ public class PlayerStagger : MonoBehaviour
         //     return false;
         // }
 
-        combat.CancelAttack();
 		movement.Stop();
 
 		//時間の長い方に更新
@@ -179,7 +176,7 @@ public class PlayerStagger : MonoBehaviour
 	{
         IsStaggered = false;
 		hasCalledBegin = false;
-		
+
         staggerTimer = 0f;
 
         protectionTimer = 0f;

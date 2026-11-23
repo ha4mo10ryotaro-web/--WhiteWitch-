@@ -91,6 +91,7 @@ public sealed class PlayerAttackState : PlayerStateBase
             context.Combat.CancelAttack();
         }
 
+        completed = false;
         currentPhase = AttackPhase.None;
         phaseTimer = 0f;
         attack = null;

@@ -33,9 +33,8 @@ public sealed class PlayerDamageReceiver :
         }
 
         //無敵状態問い合わせ
-        if(controller.DisablesHit)
+        if(controller.DisableHit(hitData))
         {
-            //無敵時のエフェクトなど
             return;
         }
 

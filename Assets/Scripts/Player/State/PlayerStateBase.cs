@@ -1,10 +1,14 @@
 //インターフェース側で4つの処理の実装を継承した全クラスに強制させる
-using Unity.VisualScripting;
+
 
 public interface IPlayerState
 {
+    //回避可能な状態かどうか
     bool CanDodge();
+    //ダメージを受けない状態かどうか
     bool IsInvincible();
+    //あなたが攻撃を無効化しましたよ
+    void OnHitDisabled(PlayerHitData hitData);
     //ステータス変移時の処理
     void Enter();
     //ステータス間の処理
@@ -37,6 +41,10 @@ public abstract class PlayerStateBase : IPlayerState
     public virtual bool IsInvincible()
     {
         return false;
+    }
+    //攻撃を無効化したときのエフェクト・処理
+    public virtual void OnHitDisabled(PlayerHitData hitData)
+    {
     }
 
     //IPlayerState（インターフェース）の実装

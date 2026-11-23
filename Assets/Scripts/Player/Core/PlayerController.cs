@@ -52,14 +52,28 @@ public sealed class PlayerController :
     public void RequestDodge()
     {
         Debug.Log("回避リクエスト受理");
+
+        //もう回避ステート内にいるなら、回避ステートに連続回避要請（SwitchStateさせない）
+        if(StateMachine.IsInState<PlayerDodgeState>())
+        {
+            PlayerDodgeState dodgeState =
+                StateMachine.GetState<PlayerDodgeState>();
+            
+            dodgeState.RequestNextDodge();
+            return;
+        }
+
+        //他ステートからの回避割り込み可能判定
         if(!StateMachine.CanDodge)
         {
             return;
         }
-        
 
         StateMachine.SwitchState<PlayerDodgeState>();
     }
 
-    public bool DisablesHit => StateMachine.IsInvincible;
+    public bool DisableHit(PlayerHitData hitData)
+    {
+        return StateMachine.DisableHit(hitData);
+    }
 }

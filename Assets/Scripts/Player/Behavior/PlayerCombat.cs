@@ -120,6 +120,15 @@ public sealed class PlayerCombat : MonoBehaviour
     /// 被弾、死亡、別行動への割り込み等による強制終了
     public void CancelAttack()
     {
+        if(!IsAttacking)
+        {
+            return;
+        }
+
+        Debug.Log("Player攻撃キャンセル："
+                + $"Phase={CurrentPhase}|"
+                + $"IsAttacking={IsAttacking}");
+
         ResetCombatState();
     }
 
@@ -134,7 +143,8 @@ public sealed class PlayerCombat : MonoBehaviour
     {
         if (!IsAttacking)
         {
-            Debug.LogWarning("Hitしましたが、IsAttackingがfalseです");
+            Debug.LogWarning("Hitしましたが、IsAttackingがfalseです"
+                + $"HitboxEnabled={attackHitbox.enabled}");
             return;
         }
 
@@ -249,6 +259,8 @@ public sealed class PlayerCombat : MonoBehaviour
         {
             attackHitbox.enabled = false;
         }
+
+        Debug.Log($"Player攻撃ColliderOFF | Phase={CurrentPhase}");
     }
 
 #if UNITY_EDITOR

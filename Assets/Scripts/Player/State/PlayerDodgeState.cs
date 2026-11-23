@@ -16,12 +16,27 @@ private readonly IPlayerDodgeContext context;
     {
         return context.Dodge.IsMoving;
     }
+    public override void OnHitDisabled(PlayerHitData hitData)
+    {
+        context.Dodge.OnHitDisabled(hitData);
+    }
 
 
     public override void Enter()
     {
         Debug.Log("Player:回避状態に入りました");
-        context.Dodge.BeginDodge();
+        context.Dodge.TryBeginDodge();
+    }
+
+    //回避ステート中に回避要請された時の再入場用入口
+    public void RequestNextDodge()
+    {
+        if(!context.Dodge.CanChainDodge)
+        {
+            return;
+        }
+
+        context.Dodge.TryBeginDodge();
     }
 
     public override void Update()

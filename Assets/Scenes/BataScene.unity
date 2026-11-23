@@ -1749,33 +1749,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ffa7aa7ac758d54bb2bdb18eb20c434, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDodge
-  dodgeDistance: 3
-  dodgeMoveDuration: 0.16
-  dodgeRecoveryDuration: 0.1
+  dodgeDistance: 5
+  dodgeMoveDuration: 0.33
+  dodgeRecoveryDuration: 0.15
   dodgeMoveCurve:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 1.4297166
-      outSlope: 1.4297166
+      inSlope: 1.5816504
+      outSlope: 1.5816504
       tangentMode: 0
       weightedMode: 2
       inWeight: 0
-      outWeight: 0.6481715
+      outWeight: 0.39773554
     - serializedVersion: 3
-      time: 1
+      time: 0.99871826
       value: 1
-      inSlope: 0
-      outSlope: 0
+      inSlope: 0.35152277
+      outSlope: 0.35152277
       tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
+      weightedMode: 1
+      inWeight: 0.316905
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  baseMaxDodgeCount: 2
+  dodgeChainAccept: 0.5
+  dodgeCooldown: 0.75
 --- !u!1 &1917222370
 GameObject:
   m_ObjectHideFlags: 0

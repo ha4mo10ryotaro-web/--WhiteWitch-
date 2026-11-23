@@ -140,6 +140,16 @@ public class PlayerStateMachine : MonoBehaviour
     public bool CanDodge => 
         currentState?.CanDodge() ?? false;
 
-    public bool IsInvincible =>
-        currentState?.IsInvincible() ?? false;
+    public bool DisableHit(PlayerHitData hitData)
+    {
+        IPlayerState checkState = currentState;
+
+        if(checkState == null || !checkState.IsInvincible())
+        {
+            return false;
+        }
+
+        checkState.OnHitDisabled(hitData);
+        return true;
+    }
 }

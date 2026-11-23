@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerDodge : MonoBehaviour
 {
@@ -17,11 +16,49 @@ public class PlayerDodge : MonoBehaviour
      private AnimationCurve dodgeMoveCurve
              = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(1f, 1f));
 
-    public bool IsDodging {get; private set;}
-    //移動中かどうか。停止中は含まれない。
-    public bool IsMoving {get; private set;}
-    //移動後の停止した後隙状態
-    public bool IsRecovering => IsDodging && !IsMoving;
+    [Header("連続回避")]
+    [SerializeField, Min(1)] private int baseMaxDodgeCount = 2;
+    //後々アセット補正を入れられる幅を持たせる
+    public int MaxDodgeCount => baseMaxDodgeCount;
+    private int currentDodgeCount;
+    [SerializeField, Min(0f)] private float dodgeChainAccept = 0.10f;
+    private float chainAcceptTimer;
+    [SerializeField, Min(0f)] private float dodgeCooldown = 0.50f;
+    private float cooldownTimer;
+    //クールダウン移行待機状態
+    private bool cooldownWaiting;
+
+    //連鎖回避の割り込み可能判定
+    public bool CanChainDodge => 
+        currentDodgeCount < MaxDodgeCount
+        && chainAcceptTimer > 0f
+        && !IsMoving;
+
+    private bool canTransitionToDash;
+    //ダッシュ状態へ遷移可能か
+    public bool CanTransitionToDash => canTransitionToDash;
+
+    public enum DodgePhase
+    {
+        None,
+        Moving,
+        Recovery,
+        Cooldown
+    }
+    public DodgePhase CurrentPhase {get; private set;}
+    public bool IsMoving =>
+        CurrentPhase == DodgePhase.Moving;
+
+    public bool IsRecovering =>
+        CurrentPhase == DodgePhase.Recovery;
+
+    public bool IsOnCooldown =>
+        CurrentPhase == DodgePhase.Cooldown;
+
+    public bool IsDodging =>
+        CurrentPhase == DodgePhase.Moving ||
+        CurrentPhase == DodgePhase.Recovery;
+
 
     private float elapsedTime;
     private Vector3 dodgeDirection;
@@ -36,6 +73,10 @@ public class PlayerDodge : MonoBehaviour
 
     private void Update()
     {
+        //ステートが切り替わっても動かすためDodgeState用ではなく通常Updateに入れる
+        UpdateChainAccept();
+        UpdateCooldown();
+
         //inputReaderの回避入力を監視
         if(inputReader.ConsumeDodgePressed())
         {
@@ -43,10 +84,100 @@ public class PlayerDodge : MonoBehaviour
         }
     }
 
-    public void BeginDodge()
+    private void UpdateChainAccept()
+    {
+        if(chainAcceptTimer <= 0f)
+        {
+            return;
+        }
+
+        chainAcceptTimer -= Time.deltaTime;
+
+        if(chainAcceptTimer <= 0f)
+        {
+            Debug.Log("連続回避受付時間終了");
+            chainAcceptTimer = 0f;
+
+            canTransitionToDash = false;
+
+            if(IsRecovering)
+            {
+                cooldownWaiting = true;
+                return;
+            }
+
+            BeginCooldown();
+        }
+    }
+
+    private void BeginCooldown()
+    {
+        cooldownTimer = dodgeCooldown;
+        CurrentPhase = DodgePhase.Cooldown;
+
+        canTransitionToDash = false;
+    }
+
+    private void UpdateCooldown()
+    {
+        if(cooldownTimer <= 0f)
+        {
+            return;
+        }
+
+        cooldownTimer -= Time.deltaTime;
+
+        //まだクールダウンを消費しきってない
+        if(cooldownTimer > 0f)
+        {
+            return;
+        }
+
+        cooldownTimer = 0f;
+        currentDodgeCount = 0;
+        CurrentPhase = DodgePhase.None;
+        Debug.Log("回避クールタイム明け");
+    }
+
+
+    public bool CanStartDodge
+    {
+        get
+        {
+            if(IsOnCooldown)
+            {
+                return false;
+            }
+
+            //連続回避可能判定
+            if(currentDodgeCount > 0)
+            {
+                return CanChainDodge;
+            }
+
+            //新規回避
+            return true;
+        }
+    }
+
+    public bool TryBeginDodge()
+    {
+        if(!CanStartDodge)
+        {
+            Debug.Log("回避開始が拒否されました");
+            return false;
+        }
+
+        BeginDodge();
+        return true;
+  
+    }
+
+
+    private void BeginDodge()
     {
 
-        Vector3 direction = movement.MoveDir;
+        Vector3 direction = movement.GetMoveDirection(inputReader.MoveInput);
 
         //入力がニュートラルならプレイヤーの前方に回避させる
         if(direction.sqrMagnitude <= 0.001f)
@@ -55,16 +186,25 @@ public class PlayerDodge : MonoBehaviour
             direction.y = 0f;
             direction.Normalize();
         }
-  
+
+        //連鎖時なども毎回方向は取り直す
         dodgeDirection = direction;
 
-        Debug.Log($"回避方向:{dodgeDirection}");
+        chainAcceptTimer = 0f;
 
         elapsedTime = 0f;
         latestDistance = 0f;
 
-        IsDodging = true;
-        IsMoving = true;
+        //ホールド判定は最終回避開始時から
+        canTransitionToDash = inputReader.dodgeHeld;
+
+        CurrentPhase = DodgePhase.Moving;
+
+        currentDodgeCount++;
+
+        Debug.Log(
+            $"回避開始{currentDodgeCount} / {MaxDodgeCount}" + 
+            $"回避方向:{dodgeDirection}");
     }
 
     public void UpdateDodge(float deltaTime)
@@ -85,6 +225,12 @@ public class PlayerDodge : MonoBehaviour
 
     private void UpdateMovement(float deltaTime)
     {
+        //Moving中に一度でもホールド解除されたらダッシュに移行する権利を失う
+        if(!inputReader.dodgeHeld)
+        {
+            canTransitionToDash = false;
+        }
+        
         elapsedTime += deltaTime;
 
         //経過時間を進行度に変換
@@ -114,8 +260,18 @@ public class PlayerDodge : MonoBehaviour
     
     private void StartRecovery()
     {
-        IsMoving = false;
+        CurrentPhase = DodgePhase.Recovery;
         elapsedTime = 0f;
+
+        //まだ連続回避が可能なら
+        if(currentDodgeCount < MaxDodgeCount)
+        {
+            //後隙と同時に連続回避受付タイマー開始
+            chainAcceptTimer = dodgeChainAccept;
+            return;
+        }
+
+        cooldownWaiting = true;
     }
 
     private void UpdateRecovery(float deltaTime)
@@ -124,19 +280,29 @@ public class PlayerDodge : MonoBehaviour
 
         if(elapsedTime >= dodgeRecoveryDuration)
         {
-            EndDodge();
+            EndRecovery();
         }
     }
     
-    public void EndDodge()
+    //後隙が終わっただけ。連鎖回避受付などは残る
+    public void EndRecovery()
     {
-        IsDodging = false;
-        IsMoving = false;
-
         elapsedTime = 0f;
         latestDistance = 0f;
+
+        if(cooldownWaiting)
+        {
+            cooldownWaiting = false;
+            BeginCooldown();
+            return;
+        }
+        
+        CurrentPhase = DodgePhase.None;
+
     }
-    public void CancelDodge()
+
+    //回避で攻撃を躱した時の処理
+    public void OnHitDisabled(PlayerHitData hitData)
     {
         
     }

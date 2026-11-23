@@ -13,7 +13,10 @@ public sealed class PlayerMovement : MonoBehaviour
     private PlayerStatusModule status;
 
     private Vector2 moveInput;
-    public Vector3 MoveDir => ToCameraRelative(moveInput);
+    public Vector3 GetMoveDirection(Vector2 input)
+    {
+        return ToCameraRelative(input);
+    }
     private float verticalVelocity;
     private bool movementEnabled = true;
 
@@ -30,7 +33,7 @@ public sealed class PlayerMovement : MonoBehaviour
             return;
         }
 
-        Vector3 worldDir = MoveDir;
+        Vector3 worldDir = GetMoveDirection(moveInput);
         //本実装時は動的ステータスから取ってくる
         float moveSpeed = status.Stats.MoveSpeed;
 
