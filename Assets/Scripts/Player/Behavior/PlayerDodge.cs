@@ -210,7 +210,7 @@ public class PlayerDodge : MonoBehaviour
     private void BeginDodge()
     {
 
-        Vector3 direction = movement.GetMoveDirection(inputReader.MoveInput);
+        Vector3 direction = movement.ToCameraRelative(inputReader.MoveInput);
 
         //入力がニュートラルならプレイヤーの前方に回避させる
         if(direction.sqrMagnitude <= 0.001f)

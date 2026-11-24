@@ -24,7 +24,11 @@ public class PlayerDashState : PlayerStateBase
 
     public override void Update()
     {
-        
+        if(!context.Input.dodgeHeld)
+        {
+            StateMachine.SwitchState<PlayerNormalState>();
+            return;
+        }
     }
     public override void FixedUpdate()
     {

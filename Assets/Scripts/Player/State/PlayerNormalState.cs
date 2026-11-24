@@ -1,8 +1,9 @@
 using UnityEngine;
 
 public class PlayerNormalState : PlayerStateBase
+{   
 
-{    private readonly IPlayerNormalContext context;
+    private readonly IPlayerNormalContext context;
     public PlayerNormalState(
         PlayerStateMachine stateMachine,
         IPlayerNormalContext context) 
@@ -10,6 +11,10 @@ public class PlayerNormalState : PlayerStateBase
     {
         this.context = context;
     }
+    private Vector3 currentMoveDirection;
+
+    //入力ベクトルの変移速度。
+    private float directionChangeSpeed = 5f;
 
     //回避状態に遷移可能かどうか聞く
     public override bool CanDodge()
@@ -20,12 +25,25 @@ public class PlayerNormalState : PlayerStateBase
     public override void Enter()
     {
         Debug.Log("Player:Normal状態開始");
-        return;
+
+        currentMoveDirection = Vector3.zero;
     }
 
     public override void Update()
     {
-        context.Movement.SetMoveInput(context.Input.MoveInput);
+        //入力をカメラ視点に変換
+        Vector3 targetDirection = 
+            context.Movement.ToCameraRelative(context.Input.MoveInput);
+
+        currentMoveDirection =
+            context.Movement.MoveDirectionTowards(
+                    currentMoveDirection,
+                    targetDirection,
+                    directionChangeSpeed,
+                    Time.deltaTime);
+
+        context.Movement.MoveNormal
+            (currentMoveDirection,Time.deltaTime);
 
         if(context.Input.ConsumeAttackPressed())
         {
@@ -47,7 +65,6 @@ public class PlayerNormalState : PlayerStateBase
     }
     public override void Exit()
     {
-        context.Movement.Stop();
-        return;
+        currentMoveDirection = Vector3.zero;
     }
 }

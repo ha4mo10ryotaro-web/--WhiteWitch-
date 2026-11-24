@@ -12,11 +12,6 @@ public sealed class PlayerMovement : MonoBehaviour
     private CharacterController characterController;
     private PlayerStatusModule status;
 
-    private Vector2 moveInput;
-    public Vector3 GetMoveDirection(Vector2 input)
-    {
-        return ToCameraRelative(input);
-    }
     private float verticalVelocity;
     private bool movementEnabled = true;
 
@@ -33,39 +28,54 @@ public sealed class PlayerMovement : MonoBehaviour
             return;
         }
 
-        Vector3 worldDir = GetMoveDirection(moveInput);
-        //本実装時は動的ステータスから取ってくる
+        UpdateGravity(Time.deltaTime);
+    }
+    
+    //Normal状態移動用
+    public void MoveNormal(Vector3 direction, float deltaTime)
+    {
+        if (status.Health.IsDead || !movementEnabled)
+        {
+            return;
+        }
+
         float moveSpeed = status.Stats.MoveSpeed;
 
-        //重力を与える
-        if(characterController.isGrounded && verticalVelocity < 0f)
+        Vector3 velocity =
+            direction * moveSpeed;
+
+        velocity.y = verticalVelocity;
+
+        characterController.Move(
+            velocity * deltaTime
+        );
+
+        if (direction.sqrMagnitude > 0.001f)
+        {
+            transform.forward = direction.normalized;
+        }
+    }
+
+    //CharacterControllerに物理演算は無いため、重力を与える
+    private void UpdateGravity(float deltaTIme)
+    {
+
+        if(characterController.isGrounded 
+                && verticalVelocity < 0f)
         {
             //地面に押し付けるための重力
             verticalVelocity = -2f;
         }
         else
         {
+            //下向きに重力を与える
             verticalVelocity -= gravity * Time.deltaTime;
         }
 
-        Vector3 moveVelocity = worldDir * moveSpeed;
-        moveVelocity.y = verticalVelocity;
+        Vector3 gravityMove = 
+            Vector3.up * verticalVelocity * deltaTIme;
 
-        characterController.Move(
-            moveVelocity * Time.deltaTime
-        );
-
-        //キャラクターに進行方向を向かせる
-        if(worldDir.sqrMagnitude > 0.001f)
-        {
-            transform.forward = worldDir;
-        }
-    }
-
-     //入力された情報を移動用に変換。NormalStateの入口
-    public void SetMoveInput(Vector2 input)
-    {
-        moveInput = Vector2.ClampMagnitude(input, 1f);   
+        characterController.Move(gravityMove);
     }
 
     public Vector3 ToCameraRelative(Vector2 input)
@@ -88,20 +98,57 @@ public sealed class PlayerMovement : MonoBehaviour
         ).normalized;
     }
 
-    public void Stop()
+    //入力ベクトルそのものを補間。Clampの割合補間と違い定量補間
+    public Vector3 MoveDirectionTowards(
+        Vector3 currentDirection,
+        Vector3 targetDirection,
+        float changeSpeed,
+        float deltaTime)
     {
-        moveInput = Vector2.zero;
+        return Vector3.MoveTowards(
+            currentDirection,
+            targetDirection,
+            changeSpeed * deltaTime
+        );
     }
 
-    public void SetEnabled(bool enabled)
+    //移動方向の”向き”のみ定量補間。移動ベクトルの大きさは変えない
+    public Vector3 RotateDirectionTowards(
+        Vector3 currentDirection,
+        Vector3 targetDirection,
+        float turnSpeed,
+        float deltaTime)
     {
-        movementEnabled = enabled;
-
-        if (!enabled)
+        if (targetDirection.sqrMagnitude <= 0.001f)
         {
-            Stop();
+            return currentDirection;
         }
+
+        //xz平面のベクトルのみ扱う
+        currentDirection.y = 0f;
+        targetDirection.y = 0f;
+
+        if (currentDirection.sqrMagnitude <= 0.001f)
+        {
+            return targetDirection.normalized;
+        }
+
+        //ベクトルの大きさで補間に差が出ないように
+        currentDirection.Normalize();
+        targetDirection.Normalize();
+
+        Vector3 result = Vector3.RotateTowards(
+            currentDirection,
+            targetDirection,
+            turnSpeed * Mathf.Deg2Rad * deltaTime,
+            0f
+        );
+
+        result.y = 0f;
+
+        return result.normalized;
     }
+
 
     public void Move (Vector3 force)
     {
@@ -111,5 +158,20 @@ public sealed class PlayerMovement : MonoBehaviour
         }
 
         characterController.Move(force);
+    }
+
+
+    public void SetEnabled(bool enabled)
+    {
+        movementEnabled = enabled;
+
+        Debug.Log(
+         $"PlayerMovement.SetEnabled({enabled})\n" +
+         System.Environment.StackTrace);
+    }
+
+    public void Stop()
+    {
+        
     }
 }

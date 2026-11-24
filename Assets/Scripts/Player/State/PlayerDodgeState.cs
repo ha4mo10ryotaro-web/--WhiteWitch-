@@ -48,6 +48,7 @@ private readonly IPlayerDodgeContext context;
             && context.Dodge.CanTransitionToDash)
         {
             TransitionToDash();
+            return;
         }
 
 

@@ -120,7 +120,7 @@ public sealed class PlayerCombat : MonoBehaviour
     /// 被弾、死亡、別行動への割り込み等による強制終了
     public void CancelAttack()
     {
-        if(!IsAttacking)
+        if(CurrentAttack == null)
         {
             return;
         }
