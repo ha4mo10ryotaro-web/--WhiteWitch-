@@ -4,4 +4,6 @@ public interface IPlayerStaggerContext
     PlayerCombat Combat { get; }
     PlayerReactionModule Reaction {get;}
     PlayerStatusModule Status {get;}
+
+    PlayerInputReader Input {get;}
 }

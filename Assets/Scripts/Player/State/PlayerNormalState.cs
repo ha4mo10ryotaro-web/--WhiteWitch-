@@ -35,6 +35,7 @@ public class PlayerNormalState : PlayerStateBase
         Vector3 targetDirection = 
             context.Movement.ToCameraRelative(context.Input.MoveInput);
 
+        //現在・入力された移動方向をもとに進行方向を更新
         currentMoveDirection =
             context.Movement.MoveDirectionTowards(
                     currentMoveDirection,
@@ -42,8 +43,10 @@ public class PlayerNormalState : PlayerStateBase
                     directionChangeSpeed,
                     Time.deltaTime);
 
-        context.Movement.MoveNormal
-            (currentMoveDirection,Time.deltaTime);
+        float moveSpeed = context.Status.Stats.MoveSpeed;
+
+        context.Movement.MoveHorizontal
+            (currentMoveDirection,moveSpeed, Time.deltaTime);
 
         if(context.Input.ConsumeAttackPressed())
         {

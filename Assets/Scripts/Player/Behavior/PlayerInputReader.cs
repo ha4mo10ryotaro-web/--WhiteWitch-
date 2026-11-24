@@ -77,6 +77,13 @@ public class PlayerInputReader : MonoBehaviour
         return value;
     }
 
+    //入力待機を破棄
+    public void ClearPressedInputs()
+    {
+        attackPressed = false;
+        dodgePressed = false;
+    }
+
     //プレイヤー操作は無効にするが入力を受け付ける場合はあるため自前で無効にする方法を持たせる
     public void SetInputEnabled(bool enabled)
     {

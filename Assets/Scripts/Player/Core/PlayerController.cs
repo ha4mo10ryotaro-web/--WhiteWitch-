@@ -5,6 +5,9 @@ using UnityEngine;
 [RequireComponent(typeof(PlayerInputReader))]
 [RequireComponent(typeof(PlayerMovement))]
 [RequireComponent(typeof(PlayerCombat))]
+[RequireComponent(typeof(PlayerStatusModule))]
+[RequireComponent(typeof(PlayerReactionModule))]
+[RequireComponent(typeof(PlayerDash))]
 //コントローラにコンテクストを実装させる
 public sealed class PlayerController : 
     MonoBehaviour,
@@ -23,6 +26,7 @@ public sealed class PlayerController :
     public PlayerCombat Combat { get; private set; }
     public PlayerStatusModule Status { get; private set; }
     public PlayerReactionModule Reaction {get; private set;}
+    public PlayerDash Dash {get; private set;}
 
 
 
@@ -35,6 +39,7 @@ public sealed class PlayerController :
         Combat = GetComponent<PlayerCombat>();
         Status= GetComponent<PlayerStatusModule>();
         Reaction = GetComponent<PlayerReactionModule>();
+        Dash = GetComponent<PlayerDash>();
 
         StateMachine.Initialize(this);
     }

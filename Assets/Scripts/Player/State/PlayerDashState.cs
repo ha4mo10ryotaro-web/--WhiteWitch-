@@ -11,6 +11,8 @@ public class PlayerDashState : PlayerStateBase
         this.context = context;
     }
 
+    private Vector3 dashDirection;
+    
     //ダッシュ時はスーパーアーマーを付与する
     public override bool HasSupreArmor()
     {
@@ -19,6 +21,11 @@ public class PlayerDashState : PlayerStateBase
 
     public override void Enter()
     {
+        Vector3 inputDirection =  
+            context.Movement.ToCameraRelative(context.Input.MoveInput);
+
+        dashDirection = context.Dash.BeginDash(inputDirection);
+
         Debug.Log("Player:ダッシュ状態開始");
     }
 
@@ -29,6 +36,27 @@ public class PlayerDashState : PlayerStateBase
             StateMachine.SwitchState<PlayerNormalState>();
             return;
         }
+
+        Vector3 targetDirection =
+            context.Movement.ToCameraRelative(
+                context.Input.MoveInput);
+
+        dashDirection =
+            context.Movement.RotateDirectionTowards(
+                dashDirection,
+                targetDirection,
+                context.Dash.TurnSpeed,
+                Time.deltaTime);
+
+        float dashSpeed =
+            context.Status.DynamicStats.CurrentDashSpeedMultiplier
+            * context.Status.DynamicStats.CurrentDashSpeedMultiplier;
+
+        context.Movement.MoveHorizontal(
+            dashDirection,
+            dashSpeed,
+            Time.deltaTime
+        );
     }
     public override void FixedUpdate()
     {
@@ -37,6 +65,7 @@ public class PlayerDashState : PlayerStateBase
 
     public override void Exit()
     {
-        
+        context.Dash.EndDash();
+        dashDirection = Vector3.zero;
     }
 }

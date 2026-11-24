@@ -19,6 +19,8 @@ public class PlayerStaggerState : PlayerStateBase
     //StaggerState自体は怯み時間を知らない。ステータスの管理のみ。
     public override void Update()
     {
+        context.Input.ClearPressedInputs();
+
         //StaggerStateは怯み時間を管理せず、IsStaggeredを監視しステート遷移のみ担当する。
         if(context.Reaction.Stagger.IsStaggered)
         {
@@ -38,6 +40,6 @@ public class PlayerStaggerState : PlayerStateBase
     }
     public override void Exit()
     {
-        //CancelAllは呼ばない。怯み時間後の補正時間まで吹っ飛ぶ。
+        context.Input.ClearPressedInputs();
     }
 }

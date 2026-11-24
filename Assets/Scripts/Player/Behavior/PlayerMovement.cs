@@ -10,7 +10,6 @@ public sealed class PlayerMovement : MonoBehaviour
     private float gravity = 20f;
 
     private CharacterController characterController;
-    private PlayerStatusModule status;
 
     private float verticalVelocity;
     private bool movementEnabled = true;
@@ -18,7 +17,6 @@ public sealed class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         characterController = GetComponent<CharacterController>();
-        status = GetComponent<PlayerStatusModule>();
     }
 
     private void Update()
@@ -31,19 +29,18 @@ public sealed class PlayerMovement : MonoBehaviour
         UpdateGravity(Time.deltaTime);
     }
     
-    //Normal状態移動用
-    public void MoveNormal(Vector3 direction, float deltaTime)
+    //向き、速度を使って移動
+    public void MoveHorizontal(Vector3 direction, float speed, float deltaTime)
     {
-        if (status.Health.IsDead || !movementEnabled)
+        if (!movementEnabled)
         {
             return;
         }
 
-        float moveSpeed = status.Stats.MoveSpeed;
-
         Vector3 velocity =
-            direction * moveSpeed;
+            direction * speed;
 
+        //velocityに重力与える必要なくない？
         velocity.y = verticalVelocity;
 
         characterController.Move(
@@ -152,11 +149,6 @@ public sealed class PlayerMovement : MonoBehaviour
 
     public void Move (Vector3 force)
     {
-        if(status.Health.IsDead)
-        {
-            return;
-        }
-
         characterController.Move(force);
     }
 

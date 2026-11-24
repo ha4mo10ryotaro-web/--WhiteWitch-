@@ -59,8 +59,6 @@ public class PlayerStagger : MonoBehaviour
         //     return false;
         // }
 
-		movement.Stop();
-
 		//時間の長い方に更新
 		staggerTimer = Mathf.Max(staggerTimer, duration);
 
