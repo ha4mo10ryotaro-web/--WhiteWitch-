@@ -77,11 +77,31 @@ public class PlayerInputReader : MonoBehaviour
         return value;
     }
 
+
+     public void OnParry(InputAction.CallbackContext context)
+    {
+        if(InputEnabled && context.performed)
+        {
+            parryPressed = true;
+
+            Debug.Log("パリィ入力を受理");
+        }
+    }
+    public bool ConsumeParryPressed()
+    {
+        //イベントが呼ばれたら入力判定を消す
+        bool value = parryPressed;
+        parryPressed = false;
+
+        return value;
+    }
+
     //入力待機を破棄
     public void ClearPressedInputs()
     {
         attackPressed = false;
         dodgePressed = false;
+        parryPressed = false;
     }
 
     //プレイヤー操作は無効にするが入力を受け付ける場合はあるため自前で無効にする方法を持たせる
@@ -100,6 +120,7 @@ public class PlayerInputReader : MonoBehaviour
         attackPressed = false;
         dodgePressed = false;
         dodgeHeld = false;
+        parryPressed = false;
     }
 
 }

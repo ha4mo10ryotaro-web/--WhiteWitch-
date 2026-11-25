@@ -12,6 +12,7 @@ public sealed class EnemyAttackDefinition : ScriptableObject
     [SerializeField, Min(0f)] private float damage = 10f;
     [SerializeField, Min(0f)] private float impact = 10f;
     [SerializeField, Min(0f)] private float knockback = 1f;
+    [SerializeField] private bool isParryable = true;
 
     [Header("浸食")]
     [SerializeField, Min(0f)] private float corruption = 1f;
@@ -28,4 +29,6 @@ public sealed class EnemyAttackDefinition : ScriptableObject
     public float Damage => damage;
     public float Impact => impact;
     public float Knockback => knockback;
+
+    public bool IsParryable => isParryable;
 }

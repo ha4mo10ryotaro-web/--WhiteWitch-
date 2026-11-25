@@ -157,6 +157,7 @@ public class EnemyCombat : MonoBehaviour
         CurrentAttack.Damage,
         CurrentAttack.Impact,
         CurrentAttack.Knockback,
+        CurrentAttack.IsParryable,
         direction,
         hitPosition,
         gameObject,

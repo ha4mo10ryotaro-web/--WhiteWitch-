@@ -16,6 +16,7 @@ public sealed class PlayerController :
     IPlayerAttackContext,
     IPlayerDodgeContext,
     IPlayerDashContext,
+    IPlayerParryContext,
     IPlayerStaggerContext,
     IPlayerDeadContext
 {
@@ -24,6 +25,7 @@ public sealed class PlayerController :
     public PlayerInputReader Input { get; private set; }
     public PlayerMovement Movement {get; private set;}
     public PlayerDodge Dodge {get; private set;}
+    public PlayerParry Parry {get; private set;}
     public PlayerCombat Combat { get; private set; }
     public PlayerStatusModule Status { get; private set; }
     public PlayerReactionModule Reaction {get; private set;}
@@ -38,6 +40,7 @@ public sealed class PlayerController :
         Input = GetComponent<PlayerInputReader>();
         Movement = GetComponent<PlayerMovement>();
         Dodge = GetComponent<PlayerDodge>();
+        Parry = GetComponent<PlayerParry>();
         Combat = GetComponent<PlayerCombat>();
         Status= GetComponent<PlayerStatusModule>();
         Reaction = GetComponent<PlayerReactionModule>();

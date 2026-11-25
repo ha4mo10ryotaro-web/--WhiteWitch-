@@ -48,6 +48,16 @@ public class PlayerNormalState : PlayerStateBase
         context.Movement.MoveHorizontal
             (currentMoveDirection,moveSpeed, Time.deltaTime);
 
+        //攻撃よりもパリィ入力が優先
+        if(context.Input.ConsumeParryPressed())
+        {
+            Debug.Log("NormalStateがParry受理を受け取りました");
+
+            StateMachine.SwitchState<PlayerParryState>();
+
+            return;
+        }
+
         if(context.Input.ConsumeAttackPressed())
         {
             Debug.Log("NormalStateが攻撃受理を受け取りました");
@@ -56,8 +66,11 @@ public class PlayerNormalState : PlayerStateBase
             {
                 StateMachine.SwitchState<PlayerAttackState>();
 
+                return;
             }
         }
+
+      
         return;
 
     }
@@ -68,6 +81,8 @@ public class PlayerNormalState : PlayerStateBase
     }
     public override void Exit()
     {
+        //入力バッファを持たせたい遷移がしたい時は各SwitchState前で入力クリアを行わせる
+        context.Input.ClearPressedInputs();
         currentMoveDirection = Vector3.zero;
     }
 }

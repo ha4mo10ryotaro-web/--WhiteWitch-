@@ -48,6 +48,10 @@ public class PlayerStateMachine : MonoBehaviour
         states.Add(
             typeof(PlayerDashState),
             new PlayerDashState(this,player));
+
+        states.Add(
+            typeof(PlayerParryState),
+            new PlayerParryState(this,player));
             
         states.Add(
             typeof(PlayerStaggerState),
