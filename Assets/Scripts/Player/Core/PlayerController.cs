@@ -8,6 +8,7 @@ using UnityEngine;
 [RequireComponent(typeof(PlayerStatusModule))]
 [RequireComponent(typeof(PlayerReactionModule))]
 [RequireComponent(typeof(PlayerDash))]
+[RequireComponent(typeof(PlayerInvincibility))]
 //コントローラにコンテクストを実装させる
 public sealed class PlayerController : 
     MonoBehaviour,
@@ -27,6 +28,7 @@ public sealed class PlayerController :
     public PlayerStatusModule Status { get; private set; }
     public PlayerReactionModule Reaction {get; private set;}
     public PlayerDash Dash {get; private set;}
+    public PlayerInvincibility Invincibility {get; private set;}
 
 
 
@@ -40,6 +42,7 @@ public sealed class PlayerController :
         Status= GetComponent<PlayerStatusModule>();
         Reaction = GetComponent<PlayerReactionModule>();
         Dash = GetComponent<PlayerDash>();
+        Invincibility = GetComponent<PlayerInvincibility>();
 
         StateMachine.Initialize(this);
     }
@@ -80,7 +83,18 @@ public sealed class PlayerController :
 
     public bool DisableHit(PlayerHitData hitData)
     {
-        return StateMachine.DisableHit(hitData);
+        //Stateを跨ぐ時間制の無敵より現在Stateによる無効化が優先
+        if(StateMachine.DisableHit(hitData))
+        {
+            return true;
+        }
+
+        if(Invincibility.DisableHit(hitData))
+        {
+            return true;
+        }
+
+        return false;
     }
 
     public bool HasSuperArmor => StateMachine.HasSuperArmor;

@@ -148,7 +148,7 @@ public class PlayerStateMachine : MonoBehaviour
     {
         IPlayerState checkState = currentState;
 
-        if(checkState == null || !checkState.IsInvincible())
+        if(checkState == null || !checkState.IsInvincible(hitData))
         {
             return false;
         }

@@ -12,7 +12,7 @@ private readonly IPlayerDodgeContext context;
         this.context = context;
     }
 
-    public override bool IsInvincible()
+    public override bool IsInvincible(PlayerHitData hitData)
     {
         return context.Dodge.IsMoving;
     }

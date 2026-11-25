@@ -337,6 +337,6 @@ public class PlayerDodge : MonoBehaviour
     //回避で攻撃を躱した時の処理
     public void OnHitDisabled(PlayerHitData hitData)
     {
-        
+        //回避成功エフェクトなどを処理する
     }
 }
