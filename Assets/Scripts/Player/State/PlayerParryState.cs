@@ -14,7 +14,12 @@ public class PlayerParryState : PlayerStateBase
     //Chain状態中もNormal移動をさせるため
     private Vector3 currentMoveDirection;
 
-
+    public override bool CanDodge()
+    {
+        return context.Parry.CurrentPhase
+            == ParryPhase.Chain
+            && context.Dodge.CanStartDodge;
+    }
     
     //敵の攻撃がパリィ可能だったら攻撃を無効化する。
     public override bool IsInvincible(PlayerHitData hitData)
@@ -51,8 +56,14 @@ public class PlayerParryState : PlayerStateBase
                     $"Parry受付外でOnHitDisabledが呼ばれました。"
                     + $"Phase={context.Parry.CurrentPhase}"
                 );
-                break;
+                return;
         }
+
+        //時間制無敵付与申請
+        context.Invincibility.RequestInvincibility
+            (context.Parry.SuccessInvincibilityDuration,
+             context.Parry);
+
     }
     
 
@@ -72,6 +83,12 @@ public class PlayerParryState : PlayerStateBase
         if (context.Parry.CurrentPhase == ParryPhase.Chain)
         {
             UpdateChainMovement();
+
+            //Chain状態から他ステートへの遷移要求
+            if(TryTransitionFromChain())
+            {
+                return;
+            }
         }
 
         if (!context.Parry.IsParrying)
@@ -107,6 +124,25 @@ public class PlayerParryState : PlayerStateBase
             moveSpeed,
             Time.deltaTime
         );
+    }
+
+    //現在はAttackフェーズへの移行のみ
+    private bool TryTransitionFromChain()
+    {
+        if (!context.Input.ConsumeAttackPressed())
+        {
+            return false;
+        }
+
+        if (!context.Combat.PrepareDefaultAttack())
+        {
+            return false;
+        }
+
+        StateMachine
+            .SwitchState<PlayerAttackState>();
+
+        return true;
     }
 
     public override void FixedUpdate()

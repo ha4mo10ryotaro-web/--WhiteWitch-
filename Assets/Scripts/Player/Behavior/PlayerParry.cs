@@ -30,9 +30,17 @@ public sealed class PlayerParry :
 
     [SerializeField, Min(0f)]
     private float chainDuration = 0.20f;
+
     [SerializeField, Min(0f)]
-    [Tooltip("Chain時の移動にかかる慣性。数字が大きいほどかかりにくい")]
+    [Tooltip("パリィ成功時の時間制無敵付与時間。この間はあらゆる行動が保証される")]
+    private float successInvincibilityDuration = 0.30f;
+
+    public float SuccessInvincibilityDuration =>
+        successInvincibilityDuration;
+
     //後々はNormalステートと共有するステータスに？
+    [SerializeField, Min(0f)]
+    [Tooltip("Chain時の移動にかかる慣性。数字が大きいほどかかりにくい")] 
     private float chainMoveChangeSpeed = 5f;
     public float ChainMoveChangeSpeed => chainMoveChangeSpeed;
 
