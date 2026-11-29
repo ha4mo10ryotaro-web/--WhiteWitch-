@@ -51,3 +51,24 @@ public readonly struct EnemyHitResult
         StaggerResult = staggerResult;
     }
 }
+
+
+public readonly struct EnemyParryReactionResult
+{
+    public StaggerResult StaggerResult { get; }
+    public float StaggerDuration { get; }
+    public float KnockbackDistance { get; }
+    public Vector3 KnockbackDirection { get; }
+
+    public EnemyParryReactionResult(
+        StaggerResult staggerResult,
+        float staggerDuration,
+        float knockbackDistance,
+        Vector3 knockbackDirection)
+    {
+        StaggerResult = staggerResult;
+        StaggerDuration = staggerDuration;
+        KnockbackDistance = knockbackDistance;
+        KnockbackDirection = knockbackDirection;
+    }
+}

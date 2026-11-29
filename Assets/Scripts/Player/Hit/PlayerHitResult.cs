@@ -45,4 +45,6 @@ public readonly struct PlayerHitResult
         StaggerResult =
             staggerResult;
     }
+
 }
+

@@ -410,6 +410,7 @@ GameObject:
   - component: {fileID: 668206207}
   - component: {fileID: 668206209}
   - component: {fileID: 668206208}
+  - component: {fileID: 668206210}
   m_Layer: 9
   m_Name: Enemy
   m_TagString: Untagged
@@ -662,6 +663,7 @@ MonoBehaviour:
   modifierSettings: {fileID: 11400000, guid: 7842d92535b973147be10d9a903851e8, type: 2}
   heavyStaggerBorderline: 1.5
   heavyStaggerMultiplier: 2
+  heavyParryKnockback: 0.75
 --- !u!114 &668206206
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -736,6 +738,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ba747bde9dce4947a8d83ef580e7056, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStagger
+--- !u!114 &668206210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 668206187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 096ce0f728dc12f469498b4cc25661f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyParryReceiver
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1315,6 +1329,8 @@ GameObject:
   - component: {fileID: 1602382742}
   - component: {fileID: 1602382734}
   - component: {fileID: 1602382743}
+  - component: {fileID: 1602382744}
+  - component: {fileID: 1602382745}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -1542,6 +1558,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: fc8fdf3b-7d8a-4f89-9be9-50d446e7a729
     m_ActionName: 'Player/Dodge[/Keyboard/space]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1602382728}
+        m_TargetAssemblyTypeName: PlayerInputReader, Assembly-CSharp
+        m_MethodName: OnParry
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 9ca72e1f-ef55-4a21-b9b7-65b01e7d7109
+    m_ActionName: 'Player/Parry[/Keyboard/leftShift]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -1793,6 +1825,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDash
   turnSpeed: 360
+--- !u!114 &1602382744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1602382721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ee4592719dd6b042a268eb727c49c73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerParry
+  definition: {fileID: 11400000, guid: 45630cd230592f24984900678f4aa275, type: 2}
+  justDuration: 0.1
+  parryDuration: 0.12
+  recoveryDuration: 0.33
+  chainDuration: 0.2
+  successInvincibilityDuration: 5
+  chainMoveChangeSpeed: 5
+--- !u!114 &1602382745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1602382721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3d9ce5399007b347813bb38ef1fef4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInvincibility
 --- !u!1 &1917222370
 GameObject:
   m_ObjectHideFlags: 0

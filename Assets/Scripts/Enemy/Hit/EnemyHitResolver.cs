@@ -13,6 +13,11 @@ public sealed class EnemyHitResolver : MonoBehaviour
     [SerializeField, Min(1f)]
     private float heavyStaggerMultiplier = 2.0f;
 
+    [Header("パリィ関連")]
+    [SerializeField, Min(0f)]
+    private float heavyParryKnockback = 0.75f;
+
+
     private void Awake()
     {
         behavior =
@@ -22,6 +27,7 @@ public sealed class EnemyHitResolver : MonoBehaviour
             GetComponent<EnemyStatusModule>();
     }
 
+    //攻撃を受けた時のEnemyHitData➡EnemyHitResult変換口
     public EnemyHitResult Resolve(
         EnemyHitData hitData)
     {
@@ -53,6 +59,48 @@ public sealed class EnemyHitResolver : MonoBehaviour
             counterType,
             staggerResult);
     }
+
+    //パリィされた時のPlayerParryResult➡EnemyParryReactionResult変換口
+    public EnemyParryReactionResult ResolveParryReaction(
+        PlayerParryResult parryResult)
+    {
+        //パリィにカウンターは関係ない。
+        EnemyCounterModifierData modifier =
+            modifierSettings.Get(CounterType.None);
+
+        //スタン、パリィは通常計算を流用
+        StaggerResult staggerResult =
+            ResolveStagger(parryResult.ParryImpact, modifier);
+
+        float staggerDuration =
+            ResolveStaggerDuration(staggerResult, modifier);
+
+        float knockbackDistance =
+            ResolveParryKnockback(staggerResult);
+
+        Vector3 knockbackDirection =
+            ResolveParryDirection(parryResult.ParryDirection);
+
+        EnemyParryReactionResult result =
+            new EnemyParryReactionResult(
+                staggerResult,
+                staggerDuration,
+                knockbackDistance,
+                knockbackDirection
+            );
+
+        Debug.Log(
+            $"EnemyParryReactionResult | " +
+            $"Stagger={result.StaggerResult} | " +
+            $"Duration={result.StaggerDuration:F3} | " +
+            $"Knockback={result.KnockbackDistance:F3}",
+            this
+        );
+
+        return result;
+    }
+
+//計算用メソッド
 
     //どのカウンター倍率を適用するの？
     private CounterType SelectCounterType ()
@@ -163,6 +211,34 @@ public sealed class EnemyHitResolver : MonoBehaviour
 
         return  Mathf.Max(0f, appliedknockback);
     }
+
+    //パリィ時はheavy時のみノックバックが発生する。ノックバック値そのものは固定。
+    private float ResolveParryKnockback (StaggerResult staggerResult)
+    {
+        if (staggerResult != StaggerResult.Heavy)
+        {
+            return 0f;
+        }
+
+        //ゼロ除算対策
+        float weight = Mathf.Max(0.01f, status.Stats.Weight);
+
+        return Mathf.Max(0f,heavyParryKnockback / weight);
+    }
+
+    //player側とenemy側の両方でyを消す。保険。
+    private Vector3 ResolveParryDirection (Vector3 direction)
+    {
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude <= 0.001f)
+        {
+            return Vector3.zero;
+        }
+
+        return direction.normalized;
+    }
+
 
     private float ResolveStaggerDuration(StaggerResult staggerResult, EnemyCounterModifierData modifier)
     {

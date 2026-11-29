@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d127298a4c585941b009570978d35b6, type: 3}
+  m_Name: TestParryDef
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerParryDefinition
+  inkRecovery: 10
+  resolutionBuildUp: 20
+  parryImpact: 20
+  justInkMultiplier: 2
+  justResolutionMultiplier: 2
+  justImpactMultiplier: 2
+  justCorruptionRecovery: 5

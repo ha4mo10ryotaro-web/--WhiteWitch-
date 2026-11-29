@@ -28,6 +28,7 @@ public sealed class PlayerController :
     public PlayerParry Parry {get; private set;}
     public PlayerCombat Combat { get; private set; }
     public PlayerStatusModule Status { get; private set; }
+    public PlayerHitResolver Resolver {get; private set;}
     public PlayerReactionModule Reaction {get; private set;}
     public PlayerDash Dash {get; private set;}
     public PlayerInvincibility Invincibility {get; private set;}
@@ -43,6 +44,7 @@ public sealed class PlayerController :
         Parry = GetComponent<PlayerParry>();
         Combat = GetComponent<PlayerCombat>();
         Status= GetComponent<PlayerStatusModule>();
+        Resolver = GetComponent<PlayerHitResolver>();
         Reaction = GetComponent<PlayerReactionModule>();
         Dash = GetComponent<PlayerDash>();
         Invincibility = GetComponent<PlayerInvincibility>();

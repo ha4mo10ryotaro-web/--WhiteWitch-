@@ -35,9 +35,48 @@ public class PlayerParryState : PlayerStateBase
             or ParryPhase.Chain;
     }
 
-    public override void OnHitDisabled(PlayerHitData hitData)
+    //パリィで攻撃を弾いた時（自身のIsInvincibleでtrueを返した時に呼ばれる）
+    public override void OnHitDisabled(
+        PlayerHitData hitData)
     {
-        switch (context.Parry.CurrentPhase)
+        ParryPhase successfulPhase =
+            context.Parry.CurrentPhase;
+
+        PlayerParryType parryType;
+
+        switch (successfulPhase)
+        {
+            case ParryPhase.Just:
+                parryType = PlayerParryType.Just;
+                break;
+
+            case ParryPhase.Parry:
+            case ParryPhase.Chain:
+                parryType = PlayerParryType.Normal;
+                break;
+
+            default:
+                Debug.LogWarning(
+                    $"Parry受付外でOnHitDisabledが呼ばれました。"
+                    + $"Phase={successfulPhase}"
+                );
+                return;
+        }
+
+        PlayerParryData parryData =
+            context.Parry.CreateParryData();
+
+        PlayerParryResult result =
+            context.Resolver.ResolveParry(
+                hitData,
+                parryType,
+                parryData
+            );
+
+        //パリィ報酬の計算結果を各自身のステートに反映
+        ApplyParryResult(hitData,result);
+
+        switch (successfulPhase)
         {
             case ParryPhase.Just:
                 context.Parry.HandleJustParry(hitData);
@@ -50,22 +89,70 @@ public class PlayerParryState : PlayerStateBase
             case ParryPhase.Chain:
                 context.Parry.HandleChainParry(hitData);
                 break;
-
-            default:
-                Debug.LogWarning(
-                    $"Parry受付外でOnHitDisabledが呼ばれました。"
-                    + $"Phase={context.Parry.CurrentPhase}"
-                );
-                return;
         }
 
-        //時間制無敵付与申請
-        context.Invincibility.RequestInvincibility
-            (context.Parry.SuccessInvincibilityDuration,
-             context.Parry);
-
+        //無敵時間更新の申請
+        context.Invincibility.RequestInvincibility(
+            context.Parry.SuccessInvincibilityDuration,
+            context.Parry
+        );
     }
-    
+
+    private void ApplyParryResult(
+        PlayerHitData hitData,
+        PlayerParryResult result)
+    {
+        Debug.Log(
+            $"ParryResult適用 | " +
+            $"Type={result.ParryType} | " +
+            $"Ink={result.InkRecovery} | " +
+            $"Resolution={result.ResolutionBuildUp} | " +
+            $"Corruption={result.CorruptionRecovery} | " +
+            $"Impact={result.ParryImpact}"
+        );
+
+        SendParryResultToAttacker(hitData, result);
+
+        // 今後の橋渡し
+        //
+        // context.Status.Ink.Recover(
+        //     result.InkRecovery);
+        //
+        //
+        // context.Status.Corruption.Reduce(
+        //     result.CorruptionRecovery);
+    }
+        
+
+    private void SendParryResultToAttacker(
+        PlayerHitData hitData,
+        PlayerParryResult result)
+    {
+        if (hitData.Attacker == null)
+        {
+            Debug.LogWarning(
+                "Parry結果を返す攻撃者が存在しません。"
+            );
+
+            return;
+        }
+
+        IEnemyParryReceiver receiver =
+            hitData.Attacker
+                .GetComponentInParent<IEnemyParryReceiver>();
+
+        if (receiver == null)
+        {
+            Debug.LogWarning(
+                $"Parry受付口が存在しません | " +
+                $"Attacker={hitData.Attacker.name}"
+            );
+
+            return;
+        }
+
+        receiver.ReceiveParry(result);
+    }
 
     public override void Enter()
     {

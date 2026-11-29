@@ -13,11 +13,45 @@ public enum ParryPhase
     Recovery
 }
 
+//成功したパリィの種類。ParryData作成に用いる
+public enum PlayerParryType
+{
+    Normal,
+    Just
+}
 
 public sealed class PlayerParry :
     MonoBehaviour,
     IHitDisableSource
 {
+    [Header("Parry計算設定")]
+    [SerializeField]
+    private PlayerParryDefinition definition;
+
+    //パリィデータを作成
+    public PlayerParryData CreateParryData()
+        {
+            if (definition == null)
+            {
+                Debug.LogError(
+                    "PlayerParryDefinitionが設定されていません。",
+                    this
+                );
+
+                return default;
+            }
+
+            return new PlayerParryData(
+                definition.InkRecovery,
+                definition.ResolutionBuildUp,
+                definition.ParryImpact,
+                definition.JustInkMultiplier,
+                definition.JustResolutionMultiplier,
+                definition.JustImpactMultiplier,
+                definition.JustCorruptionRecovery
+            );
+        }
+
     [Header("パリィ時間設定")]
     [SerializeField, Min(0f)]
     private float justDuration = 0.10f;

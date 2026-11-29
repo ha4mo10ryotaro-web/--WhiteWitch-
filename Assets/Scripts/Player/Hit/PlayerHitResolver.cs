@@ -18,7 +18,7 @@ public sealed class PlayerHitResolver :
     private void Awake()
     {
         player = GetComponent<PlayerController>();
-        
+
         combat = GetComponent<PlayerCombat>();
 
         status = GetComponent<PlayerStatusModule>();
@@ -190,4 +190,71 @@ public sealed class PlayerHitResolver :
         }
         return Mathf.Max(0f, duration);
     }
+
+//-----------パリィ計算システム---------------//
+
+//後々hitDataのImpactなどを用いて報酬計算ができるように
+    public PlayerParryResult ResolveParry(
+    PlayerHitData hitData,
+    PlayerParryType parryType,
+    PlayerParryData parryData)
+{
+
+    Vector3 parryDirection = -hitData.Direction;
+    parryDirection.y = 0f;
+
+    if(parryDirection.sqrMagnitude > 0.001f)
+    {
+        parryDirection.Normalize();
+    }
+
+    float inkRecovery =
+        parryData.InkRecovery;
+
+    float resolutionBuildUp =
+        parryData.ResolutionBuildUp;
+
+    float parryImpact =
+        parryData.ParryImpact;
+
+    //基本、非ジャストパリィ時は浸食度回復無し
+    float corruptionRecovery = 0f;
+
+    //ジャストパリィ時補正
+    if (parryType == PlayerParryType.Just)
+    {
+        inkRecovery *=
+            parryData.JustInkMultiplier;
+
+        resolutionBuildUp *=
+            parryData.JustResolutionMultiplier;
+
+        parryImpact *=
+            parryData.JustImpactMultiplier;
+
+        corruptionRecovery =
+            parryData.JustCorruptionRecovery;
+    }
+
+    PlayerParryResult result =
+        new PlayerParryResult(
+            parryType,
+            parryDirection,
+            Mathf.Max(0f, inkRecovery),
+            Mathf.Max(0f, resolutionBuildUp),
+            Mathf.Max(0f, corruptionRecovery),
+            Mathf.Max(0f, parryImpact)
+        );
+
+    Debug.Log(
+        $"ParryResult | " +
+        $"Type={result.ParryType} | " +
+        $"Ink={result.InkRecovery} | " +
+        $"Resolution={result.ResolutionBuildUp} | " +
+        $"CorruptionRecovery={result.CorruptionRecovery} | " +
+        $"Impact={result.ParryImpact}"
+    );
+
+    return result;
+}
 }

@@ -2,7 +2,7 @@ using UnityEngine;
 
 [CreateAssetMenu(
     fileName = "PlayerStatsData",
-    menuName = "White Witch/Player/Stats Data")]
+    menuName = "WhiteWitch/Player/Stats Data")]
 public class PlayerStatsData : ScriptableObject
 {
     [Header("基本能力")]
