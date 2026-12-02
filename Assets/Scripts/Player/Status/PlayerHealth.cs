@@ -39,6 +39,8 @@ public sealed class PlayerHealth : MonoBehaviour
             $"Player被弾！ {Damage}ダメージ / " +
             $"HP {currentHealth}/{MaxHealth}");
 
+        InformHealthChanged();
+
         if(IsDead)
         {
             Debug.Log("Player HPが0になりました");

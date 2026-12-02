@@ -49,7 +49,7 @@ public class PlayerDashState : PlayerStateBase
                 Time.deltaTime);
 
         float dashSpeed =
-            context.Status.DynamicStats.CurrentDashSpeedMultiplier
+            context.Status.DynamicStats.CurrentMoveSpeed
             * context.Status.DynamicStats.CurrentDashSpeedMultiplier;
 
         context.Movement.MoveHorizontal(

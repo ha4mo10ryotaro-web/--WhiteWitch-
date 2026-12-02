@@ -38,6 +38,23 @@ public class PlayerDodge : MonoBehaviour
     //クールダウン移行待機状態
     private bool cooldownWaiting;
 
+    //残りクールタイムの割合。UI表示用に公開。
+    public float NormalizedCooldownRemaining
+    {
+        get
+        {
+            if (dodgeCooldown <= 0f)
+            {
+                return 0f;
+            }
+
+            return Mathf.Clamp01(
+                cooldownTimer / dodgeCooldown
+            );
+        }
+    }
+
+
     //連鎖回避の割り込み可能判定
     public bool CanChainDodge => 
         currentDodgeCount < MaxDodgeCount
@@ -99,9 +116,11 @@ public class PlayerDodge : MonoBehaviour
         if(chainAcceptTimer <= 0f)
         {
             Debug.Log("連続回避受付時間終了");
-            chainAcceptTimer = 0f;
 
+            chainAcceptTimer = 0f;
             canTransitionToDash = false;
+
+            InformConditionChanged();
 
             if(IsRecovering)
             {
@@ -149,6 +168,8 @@ public class PlayerDodge : MonoBehaviour
 
         chainAcceptTimer = 0f;
         canTransitionToDash = false;
+
+        InformConditionChanged();
     }
 
     private void UpdateCooldown()
@@ -169,6 +190,9 @@ public class PlayerDodge : MonoBehaviour
         cooldownTimer = 0f;
         currentDodgeCount = 0;
         CurrentPhase = DodgePhase.None;
+
+        InformConditionChanged();
+
         Debug.Log("回避クールタイム明け");
     }
 
@@ -234,6 +258,8 @@ public class PlayerDodge : MonoBehaviour
         CurrentPhase = DodgePhase.Moving;
 
         currentDodgeCount++;
+
+        InformConditionChanged();
 
         Debug.Log(
             $"回避開始{currentDodgeCount} / {MaxDodgeCount}" + 
@@ -301,10 +327,14 @@ public class PlayerDodge : MonoBehaviour
         {
             //後隙と同時に連続回避受付タイマー開始
             chainAcceptTimer = dodgeChainAccept;
+
+            InformConditionChanged();
             return;
         }
 
         cooldownWaiting = true;
+
+        InformConditionChanged();
     }
 
     private void UpdateRecovery(float deltaTime)
@@ -332,11 +362,18 @@ public class PlayerDodge : MonoBehaviour
         
         CurrentPhase = DodgePhase.None;
 
+        InformConditionChanged();
+
     }
 
     //回避で攻撃を躱した時の処理
     public void OnHitDisabled(PlayerHitData hitData)
     {
         //回避成功エフェクトなどを処理する
+    }
+
+    private void InformConditionChanged()
+    {   //Dodge内の状態が変わったら回避の可否を評価させる
+        player.RefreshDodgeAvailability();
     }
 }

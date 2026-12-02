@@ -308,7 +308,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: EnemyCorruption_Fill
+      name: EnemyResolution_Fill
       rect:
         serializedVersion: 2
         x: 47
@@ -396,7 +396,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: EnemyCorruption_BackGround
+      name: EnemyResolution_BackGround
       rect:
         serializedVersion: 2
         x: 50
@@ -528,10 +528,10 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: EnemyColorBuildup_Guage_BackGround
+      name: EnemyColorBuildup_Gauge_BackGround
       rect:
         serializedVersion: 2
-        x: 76
+        x: 77
         y: 60
         width: 94
         height: 94
@@ -550,7 +550,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: EnemyColorBuildup_Guage_Cyan
+      name: EnemyColorBuildup_Gauge_Cyan
       rect:
         serializedVersion: 2
         x: 181
@@ -572,11 +572,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: EnemyColorBuildup_Guage_Magenta
+      name: EnemyColorBuildup_Gauge_Magenta
       rect:
         serializedVersion: 2
-        x: 286
-        y: 60
+        x: 285
+        y: 51
         width: 95
         height: 94
       alignment: 0
@@ -594,7 +594,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: EnemyColorBuildup_Guage_Yellow
+      name: EnemyColorBuildup_Gauge_Yellow
       rect:
         serializedVersion: 2
         x: 392
@@ -645,15 +645,15 @@ TextureImporter:
       EnemyColorBuildup_Color_Cyan: 549777648
       EnemyColorBuildup_Color_Magenta: 2131306756
       EnemyColorBuildup_Color_Yellow: -1752576528
-      EnemyColorBuildup_Guage_BackGround: -1537224784
-      EnemyColorBuildup_Guage_Cyan: 2040426751
-      EnemyColorBuildup_Guage_Magenta: -182913048
-      EnemyColorBuildup_Guage_Yellow: -863808900
-      EnemyCorruption_BackGround: -1630145990
-      EnemyCorruption_Fill: 1806133366
+      EnemyColorBuildup_Gauge_BackGround: -1537224784
+      EnemyColorBuildup_Gauge_Cyan: 2040426751
+      EnemyColorBuildup_Gauge_Magenta: -182913048
+      EnemyColorBuildup_Gauge_Yellow: -863808900
       EnemyHp_BackGround: -353160686
       EnemyHp_Fill: -803614894
       EnemyMainUI: 2034085782
+      EnemyResolution_BackGround: -1630145990
+      EnemyResolution_Fill: 1806133366
       EnemyUI_0: 921218420
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0

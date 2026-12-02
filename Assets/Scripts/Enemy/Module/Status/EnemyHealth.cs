@@ -1,15 +1,20 @@
 using UnityEngine;
+using System;
+
 [RequireComponent(typeof(EnemyController))]
 public sealed class EnemyHealth : MonoBehaviour
 {
     private EnemyController enemy;
     private EnemyStatusModule status;
-    private float currentHealth;
-    private float maxHealth;
+    private int currentHealth;
+    private int maxHealth;
+
+    public event Action<int, int> HealthChanged;
+    public event Action Died;
 
     //外部から読み取る用プロパティ
-    public float CurrentHealth => currentHealth;
-    public float MaxHealth => maxHealth;
+    public int CurrentHealth => currentHealth;
+    public int MaxHealth => maxHealth;
 
     public bool IsDead => currentHealth <= 0f;
 
@@ -36,20 +41,27 @@ public sealed class EnemyHealth : MonoBehaviour
             return;
         }
 
-        currentHealth = Mathf.Max(
+        currentHealth = Mathf.CeilToInt(Mathf.Max(
             currentHealth - damage,
             0f
-        );
+        ));
 
         Debug.Log(
             $"{name}被弾！ {damage}ダメージ / " +
             $"HP {currentHealth}/{MaxHealth}");
 
+        InformHealthChanged();
+
         if(IsDead)
         {
             enemy.RequestDeath();
             Debug.Log($"{name}:HPが0になりました");
+            Died.Invoke();
         }
     }
-
+    
+    private void InformHealthChanged()
+    {
+        HealthChanged?.Invoke(CurrentHealth, MaxHealth);
+    }
 }

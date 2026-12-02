@@ -1,4 +1,4 @@
-using System;//Type使うため
+using System;//TypeやAction使うため
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -8,8 +8,7 @@ using System.Collections.Generic;
 //ステータス変移を管理する
 public class PlayerStateMachine : MonoBehaviour
 {
-    //ステートマシンはコントローラーを持たない
-    //private PlayerController player;
+    private PlayerController player;
 
 
     //現在のステータス
@@ -24,7 +23,6 @@ public class PlayerStateMachine : MonoBehaviour
     //呼び出される度に右辺を計算して結果を返す、読み取り専用プロパティ。そも代入が外部からできない。
     public Type CurrentStateType => currentState?.GetType();
 
-
     //コントローラー（総責任者）がこの初期化を実行する
     public void Initialize(PlayerController player)
     {
@@ -33,6 +31,8 @@ public class PlayerStateMachine : MonoBehaviour
         {
             return;
         }
+
+        this.player = player;
 
         states.Add(
             typeof(PlayerNormalState), 
@@ -126,6 +126,9 @@ public class PlayerStateMachine : MonoBehaviour
         currentState?.Exit();
         currentState = newState;
         currentState.Enter();
+
+        //State遷移時に回避の可否を再評価
+        player.RefreshDodgeAvailability();
 
     }
     //現在のステータスとは別に、登録済みステータスを取得する

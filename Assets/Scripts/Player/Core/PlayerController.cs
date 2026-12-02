@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [DisallowMultipleComponent]//このスクリプトの重複を禁止する
@@ -32,8 +33,6 @@ public sealed class PlayerController :
     public PlayerReactionModule Reaction {get; private set;}
     public PlayerDash Dash {get; private set;}
     public PlayerInvincibility Invincibility {get; private set;}
-
-
 
     private void Awake()
     {
@@ -78,13 +77,61 @@ public sealed class PlayerController :
         }
 
         //他ステートからの回避割り込み可能判定
-        if(!StateMachine.CanDodge)
+        if(!IsDodgeAvailable)
         {
             return;
         }
 
         StateMachine.SwitchState<PlayerDodgeState>();
     }
+    
+    //回避の可否の変更イベント（UI通知用）
+    public event Action<bool> DodgeAvailabilityChanged;
+    private bool beforeDodgeAvailability;
+    public bool IsDodgeAvailable
+    {
+        get
+        {
+            if(StateMachine == null ||
+                Dodge == null)
+            {
+                return false;
+            }
+
+            //Dodge中は連続回避可能かどうかを見る
+            if(StateMachine.IsInState<PlayerDodgeState>())
+            {
+                return Dodge.CanChainDodge;
+            }
+
+            //遷移先が回避可能、かつ回避開始可能で初めて回避可能と判断
+            return StateMachine.CanDodge &&
+                Dodge.CanStartDodge;
+        }
+    }
+
+    //可否の評価が前回と異った時のみ可否変更イベントを発信。
+    //StateMachineやPlayerDodgeからも触れるようにpublic化
+    public void RefreshDodgeAvailability()
+    {
+        bool currentAvailability =
+            IsDodgeAvailable;
+
+        if (beforeDodgeAvailability ==
+            currentAvailability)
+        {
+            return;
+        }
+
+        beforeDodgeAvailability =
+            currentAvailability;
+
+        DodgeAvailabilityChanged?.Invoke(
+            currentAvailability
+        );
+    }
+
+
 
     public bool DisableHit(PlayerHitData hitData)
     {

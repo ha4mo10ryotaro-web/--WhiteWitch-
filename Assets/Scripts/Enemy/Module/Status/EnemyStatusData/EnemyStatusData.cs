@@ -6,7 +6,7 @@ using UnityEngine;
 public class EnemyStatsData : ScriptableObject
 {
     [Header("基本能力")]
-    [SerializeField, Min(1f)] private float maxHealth = 100f;
+    [SerializeField, Min(1f)] private int maxHealth = 100;
     [SerializeField, Min(1f)] private float defence = 100f;
     [SerializeField, Min(0f)] private float moveSpeed = 3.5f;
     [Tooltip("重量。ノックバック耐性などに関わる。")]
@@ -41,7 +41,7 @@ public class EnemyStatsData : ScriptableObject
     [SerializeField, Min(0f)] private float attackRange = 2.5f;
     [SerializeField, Min(0f)] private float attackCooldown = 1.5f;
 
-    public float MaxHealth => maxHealth;
+    public int MaxHealth => maxHealth;
     public float Defence => defence;
     public float MoveSpeed => moveSpeed;
     public float Weight => weight;

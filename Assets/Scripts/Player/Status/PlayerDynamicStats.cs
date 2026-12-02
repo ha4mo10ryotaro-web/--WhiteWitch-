@@ -10,7 +10,7 @@ public class PlayerDynamicStats : MonoBehaviour
 
 
     public float BaseMoveSpeed => status.Stats.MoveSpeed;
-    public float CurrentMmoveSpeed {get; private set;}
+    public float CurrentMoveSpeed {get; private set;}
     private float MoveSpeedAdditive;
     private float MoveSpeedMultiplier;
 
@@ -38,6 +38,7 @@ public class PlayerDynamicStats : MonoBehaviour
 
         status = statusModule;
 
+        CurrentMoveSpeed = BaseMoveSpeed;
         CurrentDashSpeedMultiplier = BaseDashSpeedMultiplier;
         CurrentDefence = BaseDefence;
         CurrentImpactResistance = BaseImpactResistance;
