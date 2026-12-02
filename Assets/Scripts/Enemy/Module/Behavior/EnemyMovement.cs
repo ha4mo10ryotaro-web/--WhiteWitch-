@@ -6,7 +6,6 @@ using UnityEngine.AI;
 public class EnemyMovement : MonoBehaviour
 {
     private NavMeshAgent agent;
-    private EnemyController enemy;
     private EnemyStatusModule status;
 
 
@@ -36,7 +35,6 @@ public class EnemyMovement : MonoBehaviour
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
-        enemy = GetComponent<EnemyController>();
         status = GetComponent<EnemyStatusModule>();
 
           if(status.Stats == null)
@@ -277,7 +275,7 @@ public class EnemyMovement : MonoBehaviour
         agent.Warp(position);
     }
 
-    //MoveToで経路作って移動ではなく、強制的に場所をずらす
+//MoveToで経路作って移動ではなく、強制的に場所をずらす
     public void ForcedMove (Vector3 force)
     {
         if(!agent.isOnNavMesh)
@@ -287,4 +285,22 @@ public class EnemyMovement : MonoBehaviour
 
         agent.Move(force);
     }
+
+//NavMeshAgentの速度を公開
+    public Vector3 Velocity
+    {
+        get
+        {
+            if(!agent.isOnNavMesh)
+            {
+                return Vector3.zero;
+            }
+
+            return agent.velocity;
+
+        }
+    }
+
+    public float Speed => Velocity.magnitude;
+    public float SpeedSquared => Velocity.sqrMagnitude;
 }

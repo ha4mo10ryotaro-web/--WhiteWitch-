@@ -21,6 +21,7 @@ public sealed class EnemyController : MonoBehaviour
         }}
     public EnemyReactionModule Reaction { get; private set; }
     public EnemyStatusModule Status { get; private set; }
+
     
     public Vector3 SpawnPos{ get; private set; }
     public Vector3 CurrentPos => transform.position;
@@ -31,6 +32,7 @@ public sealed class EnemyController : MonoBehaviour
 
         Reaction = GetComponent<EnemyReactionModule>();    
         Status = GetComponent<EnemyStatusModule>();
+
         SpawnPos = transform.position;
     }
 

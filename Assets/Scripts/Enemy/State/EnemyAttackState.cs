@@ -19,7 +19,7 @@ public class EnemyAttackState : EnemyStateBase
     {
         context.Movement.Stop();
         attack = context.Combat.DefaultAttack;
-
+    
         if(attack == null)
         {
             Debug.LogWarning(
@@ -29,6 +29,7 @@ public class EnemyAttackState : EnemyStateBase
             return;
         }
 
+        context.Animation.PlayAttack();
         EnterStartupPhase();
         Debug.Log($"{enemy.name}:戦闘状態に入りました");
     }
@@ -61,6 +62,7 @@ public class EnemyAttackState : EnemyStateBase
     {
         context.Combat.CancelAttack();
         context.Combat.SetAttackPhase(AttackPhase.None);
+        context.Animation.RestartMovement();
 
         phaseTimer = 0f;
         attack = null;

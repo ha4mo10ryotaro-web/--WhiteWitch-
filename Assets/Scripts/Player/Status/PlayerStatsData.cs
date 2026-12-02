@@ -6,7 +6,7 @@ using UnityEngine;
 public class PlayerStatsData : ScriptableObject
 {
     [Header("基本能力")]
-    [SerializeField, Min(1f)] private float maxHealth = 100f;
+    [SerializeField, Min(1f)] private int maxHealth = 100;
     [SerializeField, Min(1f)] private float defence = 100f;
     [SerializeField, Min(0f)] private float moveSpeed = 3.5f;
     [SerializeField, Min(0f)] private float dashSpeedMultiplier = 2f;
@@ -27,7 +27,7 @@ public class PlayerStatsData : ScriptableObject
     
 
 
-    public float MaxHealth => maxHealth;
+    public int MaxHealth => maxHealth;
     public float Defence => defence;
     public float MoveSpeed => moveSpeed;
     public float DashSpeedMultiplier => dashSpeedMultiplier;

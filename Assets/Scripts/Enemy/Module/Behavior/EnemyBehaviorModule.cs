@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 //行動部門の
@@ -17,6 +16,9 @@ public sealed class EnemyBehaviorModule :
     public EnemyPerception Perception { get; private set; }
     public EnemyCombat Combat { get; private set; }
 
+    public EnemyAnimation Animation { get; private set; }
+
+
     private void Awake()
     {
         status = GetComponent<EnemyStatusModule>();
@@ -24,5 +26,7 @@ public sealed class EnemyBehaviorModule :
         Movement = GetComponent<EnemyMovement>();
         Perception = GetComponentInChildren<EnemyPerception>();
         Combat = GetComponent<EnemyCombat>();
+
+        Animation = GetComponentInChildren<EnemyAnimation>();
     }
 }
