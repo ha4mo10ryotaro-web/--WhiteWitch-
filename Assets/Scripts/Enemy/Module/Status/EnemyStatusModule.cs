@@ -1,7 +1,7 @@
 using UnityEngine;
 public sealed class EnemyStatusModule : MonoBehaviour
 {
-    [field: SerializeField]
+    [field:SerializeField]
     public EnemyStatsData Stats {get; private set;}
     public EnemyDynamicStats DynamicStats {get; private set; }
 
