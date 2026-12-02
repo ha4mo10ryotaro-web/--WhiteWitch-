@@ -62,7 +62,7 @@ public class PlayerDynamicStats : MonoBehaviour
         MoveSpeedMultiplier += multiplierValue;
         MoveSpeedAdditive += addValue;
 
-        CurrentMmoveSpeed = Mathf.Max(0f, 
+        CurrentMoveSpeed = Mathf.Max(0f, 
             (BaseMoveSpeed + MoveSpeedAdditive) 
                           * (1f + MoveSpeedMultiplier));
         
