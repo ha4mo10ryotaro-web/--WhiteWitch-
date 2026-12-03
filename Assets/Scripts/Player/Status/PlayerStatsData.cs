@@ -10,6 +10,7 @@ public class PlayerStatsData : ScriptableObject
     [SerializeField, Min(1f)] private float defence = 100f;
     [SerializeField, Min(0f)] private float moveSpeed = 3.5f;
     [SerializeField, Min(0f)] private float dashSpeedMultiplier = 2f;
+    [SerializeField, Min(0f)] private float maxInk = 100f;
 
     [Header("耐性")]
 
@@ -31,6 +32,7 @@ public class PlayerStatsData : ScriptableObject
     public float Defence => defence;
     public float MoveSpeed => moveSpeed;
     public float DashSpeedMultiplier => dashSpeedMultiplier;
+    public float MaxInk => maxInk; 
 
     public float ImpactResistance => impactResistance;
     public float BaseStaggerDuration => baseStaggerDuration;

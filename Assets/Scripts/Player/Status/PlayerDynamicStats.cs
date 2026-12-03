@@ -20,6 +20,8 @@ public class PlayerDynamicStats : MonoBehaviour
     private float DashSpeedBonus;
     private float DashSpeedRate;
 
+    public float BaseMaxInk => status.Stats.MaxInk;
+    public float CurrentMaxInk {get; private set;}
 
 
     public float BaseImpactResistance => status.Stats.ImpactResistance;
